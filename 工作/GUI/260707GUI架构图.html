@@ -1,0 +1,543 @@
+<!--
+================================================================================
+GUI 框架架构图（R1，方案 A：单文件纯 SVG + CSS 动画，零外部依赖）
+维护规则：改机制同步改对应节。
+  - 库中任一机制（§0 机制登记 M1~M18）发生变化，必须同步修改本文件对应节
+    （HTML 注释 <!-- M1 --> … <!-- M18 -->、SVG 节点、<details> 正文三处一致）。
+  - 新增机制先停下（见规划文档 §0 注释），不得直接加节。
+  - 本文件不引 Mermaid / CDN / JS 库；只用原生 SVG + CSS keyframes + <details>。
+  - 产出位置：vault 同目录 260707GUI架构图.html；回链见规划文档 §7（T1-2）。
+最后更新：2026-11-30｜R1 进行中｜工作区核对基线：develop 分支 clean
+================================================================================
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GUI 框架架构图 · R1 · 18 机制</title>
+<style>
+  :root{
+    --ink:#1c2430; --muted:#5b6675; --line:#d7dee8;
+    --zone-in:#eef4ff; --zone-mid:#f2fbf0; --zone-out:#fff7ec; --zone-sup:#f4f1ff;
+    --flow:#2563eb; --leak:#d92d20; --ok:#12805c;
+    --lcd-bg:#101418; --lcd-fg:#e8f0e8;
+    --mono:Consolas,"Cascadia Mono","Noto Sans Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0 auto;max-width:1280px;padding:20px 18px 60px;font-family:"Microsoft YaHei","Noto Sans SC",sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+  header.top h1{margin:.2em 0 .1em;font-size:24px}
+  header.top p{margin:.25em 0;color:var(--muted);font-size:13px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .badge{font-size:12px;border:1px solid var(--line);border-radius:20px;padding:2px 10px;background:#f8fafc}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin:8px 0 14px}
+  .sw{display:inline-block;width:26px;height:0;border-top:3px solid var(--flow);vertical-align:middle;margin-right:6px}
+  .sw.red{border-top:2px dashed var(--leak)}
+  .sw.green{border-top:3px solid var(--ok)}
+  /* ---- 总览 SVG ---- */
+  figure.map{margin:0;border:1px solid var(--line);border-radius:10px;background:#fbfdff;padding:8px}
+  figure.map svg{width:100%;height:auto;display:block}
+  figcaption{font-size:12px;color:var(--muted);padding:6px 4px 2px}
+  .flow{fill:none;stroke:var(--flow);stroke-width:2.2;stroke-dasharray:8 6;animation:dashmove 1.1s linear infinite}
+  .flow-thin{fill:none;stroke:var(--flow);stroke-width:1.4;stroke-dasharray:6 5;opacity:.75;animation:dashmove 1.4s linear infinite}
+  @keyframes dashmove{to{stroke-dashoffset:-14}}
+  .leakline{fill:none;stroke:var(--leak);stroke-width:1.8;stroke-dasharray:7 5}
+  .ring{fill:none;stroke:var(--ok);stroke-width:2.4;stroke-dasharray:10 7;transform-box:fill-box;transform-origin:center;animation:spin 7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .pkt{fill:#2563eb;stroke:#fff;stroke-width:1}
+  .node{fill:#fff;stroke:#334155;stroke-width:1.4}
+  .node-t{font-size:13px;fill:#1c2430;font-weight:700}
+  .node-s{font-size:10.5px;fill:#5b6675}
+  .zone-t{font-size:14px;font-weight:700;fill:#475569}
+  .leak-t{font-size:11px;fill:var(--leak);font-weight:700}
+  /* ---- 四组 ---- */
+  .zones{display:grid;grid-template-columns:320px 1fr 400px;gap:12px;margin-top:14px}
+  @media (max-width:1080px){.zones{grid-template-columns:1fr}}
+  section.zone{border:1px solid var(--line);border-radius:10px;padding:10px 10px 6px;background:#fff}
+  section.zone.in{background:var(--zone-in)} section.zone.mid{background:var(--zone-mid)}
+  section.zone.out{background:var(--zone-out)}
+  section.zone h2{font-size:16px;margin:2px 0 4px}
+  section.zone .sub{font-size:12px;color:var(--muted);margin:0 0 8px}
+  details.mech{border:1px solid var(--line);border-radius:8px;background:#fff;margin:0 0 8px;padding:0;overflow:hidden}
+  details.mech summary{cursor:pointer;padding:8px 10px;font-size:13.5px;list-style:none}
+  details.mech summary::-webkit-details-marker{display:none}
+  details.mech summary::before{content:"▸ ";color:var(--flow);font-weight:700}
+  details.mech[open] summary::before{content:"▾ "}
+  details.mech summary .tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-right:6px;background:#f1f5f9;color:#334155}
+  details.mech summary .one{color:var(--muted);font-size:12px;display:block;margin-top:2px}
+  details.mech .body{padding:0 10px 10px;font-size:13px}
+  details.mech .body code,.code{font-family:var(--mono);font-size:12px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:0 5px}
+  details.mech ul{margin:6px 0 2px;padding-left:20px}
+  .vok{color:var(--ok);font-weight:700;font-size:12px}
+  .vno{color:var(--leak);font-weight:700;font-size:12px}
+  .leak{border:1.5px dashed var(--leak);border-radius:8px;background:#fff5f4;padding:8px 10px;margin:0 0 8px;font-size:13px}
+  .leak b{color:var(--leak)}
+  .chain{font-family:var(--mono);font-size:12px;background:#0f172a;color:#dbeafe;border-radius:8px;padding:8px 10px;margin:0 0 8px;white-space:pre-wrap}
+  /* ---- 支撑行 ---- */
+  section.support{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--zone-sup);padding:10px}
+  section.support h2{font-size:16px;margin:2px 0 4px}
+  .sup3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  @media (max-width:1080px){.sup3{grid-template-columns:1fr}}
+  /* ---- 动效演示 ---- */
+  section.demo{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px}
+  section.demo h2{font-size:16px;margin:2px 0 4px}
+  .demo2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:900px){.demo2{grid-template-columns:1fr}}
+  .lcd{background:var(--lcd-bg);border-radius:8px;padding:10px;color:var(--lcd-fg);font-size:12px;min-height:150px}
+  .lcd h3{margin:0 0 6px;font-size:13px;color:#9fb3c8;font-weight:600}
+  /* 弹窗滑入：卡片循环从底部滑入、停留、滑出（纯 CSS keyframes） */
+  .pop-stage{position:relative;height:118px;overflow:hidden;border:1px solid #2a3542;border-radius:6px;background:#0a0d11}
+  .pop-page{position:absolute;inset:8px;color:#7d8fa3;font-size:11px}
+  .pop-card{position:absolute;left:12%;right:12%;bottom:10px;background:#000;border:1px solid #e8f0e8;border-radius:6px;padding:8px 10px;color:#e8f0e8;animation:slideup 6s ease-in-out infinite}
+  .pop-card .t{font-size:12px;font-weight:700}
+  .pop-card .b{margin-top:6px;font-size:11px}
+  .pop-card .b span{border:1px solid #e8f0e8;border-radius:4px;padding:1px 10px;margin-right:8px}
+  .pop-card .b span.solid{background:#e8f0e8;color:#000}
+  @keyframes slideup{0%,12%{transform:translateY(140%)}22%,72%{transform:translateY(0)}84%,100%{transform:translateY(140%)}}
+  .toastbar{margin-top:8px;background:#000;border:1px solid #e8f0e8;border-radius:4px;text-align:center;font-size:11px;padding:3px;animation:toastblink 6s ease-in-out infinite}
+  @keyframes toastblink{0%,55%{opacity:.25}65%,85%{opacity:1}100%{opacity:.25}}
+  /* marquee：超宽单行循环左滚 + 两端停留（纯 CSS keyframes） */
+  .marq-view{width:240px;max-width:100%;overflow:hidden;border:1px solid #2a3542;border-radius:4px;background:#000;padding:6px 0;margin-top:6px}
+  .marq-txt{display:inline-block;white-space:nowrap;color:#e8f0e8;font-size:14px;padding-left:8px;animation:marq 9s linear infinite}
+  @keyframes marq{0%,10%{transform:translateX(0)}80%,88%{transform:translateX(-190px)}96%,100%{transform:translateX(0)}}
+  .marq-note{font-size:11px;color:#9fb3c8;margin-top:6px}
+  footer{margin-top:14px;font-size:12.5px;color:var(--muted)}
+  footer table{border-collapse:collapse;width:100%;font-size:12px}
+  footer th,footer td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+  footer th{background:#f1f5f9}
+  .ptr{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>GUI 框架架构图 <span style="font-size:14px;color:var(--muted)">R1 · 18 机制全含 · 单文件零依赖</span></h1>
+  <p>事实源：代码 / 测试 ＞ README.md、AGENTS.md ＞ 规划文档。一句话：维护 240×160 单色面板的硬件无关 GUI（页面 / 组件 / 事件 / 弹窗 / 字库），模拟器与固件共用同一套代码。</p>
+  <div class="badges">
+    <span class="badge">UI_Loop：UI_Events → UI_Proc → UI_Draw</span>
+    <span class="badge">240×160 单色 · 无 malloc · 固定容量</span>
+    <span class="badge">断网双击可看 · 无 Mermaid/CDN/JS 库</span>
+    <span class="badge">18 机制按 4 组呈现 · 每机制可折叠</span>
+  </div>
+  <div class="legend">
+    <span><i class="sw"></i>正常事件 / 调用流（流动虚线）</span>
+    <span><i class="sw red"></i>泄漏点 / 架构缺口（红虚线 L1–L3）</span>
+    <span><i class="sw green"></i>主循环转圈（CSS keyframes）</span>
+    <span>维护规则：<b>改机制同步改对应节</b>（见文件头注释）</span>
+  </div>
+</header>
+
+<!-- 总览：左输入 → 中调度 → 右呈现 -->
+<figure class="map">
+<svg viewBox="0 0 1240 600" role="img" aria-label="GUI框架总览：左侧输入层，中间三阶段主循环，右侧呈现层">
+  <!-- 分区底 -->
+  <rect x="8" y="8" width="300" height="584" rx="10" fill="#eef4ff" stroke="#c7d7f8"/>
+  <rect x="318" y="8" width="300" height="584" rx="10" fill="#f2fbf0" stroke="#bfe6c8"/>
+  <rect x="628" y="8" width="604" height="584" rx="10" fill="#fff7ec" stroke="#f0dcae"/>
+  <text x="22" y="34" class="zone-t">左侧 · 输入层</text>
+  <text x="332" y="34" class="zone-t">中部 · 调度（主循环）</text>
+  <text x="642" y="34" class="zone-t">右侧 · 呈现层</text>
+
+  <!-- 左：物理键 → 事件 → 队列 → 五级路由 -->
+  <rect x="28" y="52" width="260" height="66" rx="8" class="node"/>
+  <text x="40" y="74" class="node-t">物理键</text>
+  <text x="40" y="92" class="node-s">Win32 模拟器按键 / 面板按键</text>
+  <text x="40" y="107" class="node-s">→ UI_EventCode_t（统一枚举）</text>
+  <rect x="28" y="130" width="260" height="60" rx="8" class="node"/>
+  <text x="40" y="152" class="node-t">UI_NotifyEvent 入队</text>
+  <text x="40" y="170" class="node-s">固定环形队列 32（满静默丢弃）</text>
+  <rect x="28" y="202" width="260" height="220" rx="8" class="node"/>
+  <text x="40" y="224" class="node-t">五级路由（消费即停）</text>
+  <text x="40" y="243" class="node-s">0 · 阻塞弹窗拦截（↑↓切Tab）</text>
+  <text x="40" y="261" class="node-s">1 · 焦点组件：实例表 → vtable</text>
+  <text x="40" y="279" class="node-s">2 · 页面事件表</text>
+  <text x="40" y="297" class="node-s">3 · 内置导航（↑←/↓→换焦点）</text>
+  <text x="40" y="315" class="node-s">4 · 全局默认表（Cancel→Pop）</text>
+  <text x="40" y="340" class="node-s">END_EVENT_MAP={0} 结尾；返回1</text>
+  <text x="40" y="357" class="node-s">停止冒泡。切页即弃后续分发。</text>
+  <text x="40" y="382" class="node-s">Toast 栈不冻结页面，其余冻结。</text>
+  <rect x="28" y="434" width="260" height="146" rx="8" fill="#fff5f4" stroke="#d92d20" stroke-width="1.8" stroke-dasharray="7 5"/>
+  <text x="40" y="456" class="leak-t">泄漏点（红虚线）</text>
+  <text x="40" y="476" class="node-s">L1 HAL不管输入：4 回调无输入，</text>
+  <text x="40" y="493" class="node-s">     输入靠外部注入（见右 HAL）。</text>
+  <text x="40" y="512" class="node-s">L2 物理键进页面：F1-F3复用 /</text>
+  <text x="40" y="529" class="node-s">     F5查询 / F6调试由页面表直解。</text>
+  <text x="40" y="548" class="node-s">L3 ctx随层变义：组件自身 / 页 /</text>
+  <text x="40" y="565" class="node-s">     弹窗，见 ui_event.h 注释。</text>
+
+  <!-- 左内部流 -->
+  <path d="M158 118 L158 130" class="flow"/>
+  <path d="M158 190 L158 202" class="flow"/>
+  <path d="M288 300 L318 300" class="flow"/>
+  <circle r="5" class="pkt"><animateMotion dur="1.6s" repeatCount="indefinite" path="M158 118 L158 202"/></circle>
+
+  <!-- 中：三阶段主循环 -->
+  <circle cx="468" cy="230" r="118" class="ring"/>
+  <rect x="398" y="66" width="140" height="60" rx="8" class="node"/>
+  <text x="410" y="88" class="node-t">① UI_Events</text>
+  <text x="410" y="106" class="node-s">弹事件 → 五级路由</text>
+  <rect x="398" y="330" width="140" height="60" rx="8" class="node"/>
+  <text x="410" y="352" class="node-t">② UI_Proc</text>
+  <text x="410" y="370" class="node-s">PopupTick + page→proc</text>
+  <rect x="398" y="470" width="140" height="60" rx="8" class="node"/>
+  <text x="410" y="492" class="node-t">③ UI_Draw</text>
+  <text x="410" y="510" class="node-s">页面 → 弹窗 → refresh</text>
+  <path d="M520 120 C560 160 560 300 505 340" class="flow"/>
+  <path d="M470 390 C460 410 460 440 468 470" class="flow"/>
+  <path d="M410 470 C360 380 360 180 420 126" class="flow-thin"/>
+  <circle r="5.5" class="pkt"><animateMotion dur="3.2s" repeatCount="indefinite" path="M468 126 C540 160 540 300 468 334 L468 470 C430 430 400 300 430 126 Z"/></circle>
+  <rect x="338" y="404" width="260" height="52" rx="8" class="node"/>
+  <text x="350" y="424" class="node-s">按需刷新：need_refresh 或</text>
+  <text x="350" y="441" class="node-s">fresh_interval(10ms) 到点才重绘</text>
+  <rect x="338" y="540" width="260" height="40" rx="8" class="node"/>
+  <text x="350" y="564" class="node-s">g_ui 单全局：页栈/弹窗栈/裁剪区</text>
+
+  <!-- 中 → 右 -->
+  <path d="M538 230 L628 230" class="flow"/>
+  <circle r="5" class="pkt"><animateMotion dur="1.2s" repeatCount="indefinite" path="M538 230 L628 230"/></circle>
+
+  <!-- 右：呈现层 -->
+  <rect x="648" y="52" width="272" height="78" rx="8" class="node"/>
+  <text x="660" y="74" class="node-t">页面栈 + 焦点环 [M3]</text>
+  <text x="660" y="92" class="node-s">深8 · Push/Pop/Switch</text>
+  <text x="660" y="109" class="node-s">根页拒Pop · 切页先清绑定弹窗</text>
+  <rect x="932" y="52" width="272" height="78" rx="8" class="node"/>
+  <text x="944" y="74" class="node-t">组件 vtable [M5]</text>
+  <text x="944" y="92" class="node-s">首成员基类 · 静态虚表 · flags</text>
+  <text x="944" y="109" class="node-s">按钮/文本：同构，画/键不同</text>
+  <rect x="648" y="142" width="272" height="78" rx="8" class="node"/>
+  <text x="660" y="164" class="node-t">列表操作态 [M11]</text>
+  <text x="660" y="182" class="node-s">视口滚动 · SELECTED · 项转发</text>
+  <text x="660" y="199" class="node-s">滚动条 · 动态 SetCount</text>
+  <rect x="932" y="142" width="272" height="78" rx="8" class="node"/>
+  <text x="944" y="164" class="node-t">参数编辑器 [M12]</text>
+  <text x="944" y="182" class="node-s">就地编辑 · 提交才写回 value</text>
+  <text x="944" y="199" class="node-s">校验/光标模式/反显范围</text>
+  <rect x="648" y="232" width="272" height="78" rx="8" class="node"/>
+  <text x="660" y="254" class="node-t">弹窗栈 + 统一Tab [M13]</text>
+  <text x="660" y="272" class="node-s">固定池8 · 优先级栈 · bind_page</text>
+  <text x="660" y="289" class="node-s">只绘选中卡 · 右上点指示</text>
+  <rect x="932" y="232" width="272" height="78" rx="8" class="node"/>
+  <text x="944" y="254" class="node-t">TabBar [M14]</text>
+  <text x="944" y="272" class="node-s">顶部标签 · ←/→环切+回调</text>
+  <text x="944" y="289" class="node-s">其余键落页面导航</text>
+  <rect x="648" y="322" width="272" height="78" rx="8" class="node"/>
+  <text x="660" y="344" class="node-t">画布裁剪 + 原语 [M6]</text>
+  <text x="660" y="362" class="node-s">Push/PopCanvas · *Clipped</text>
+  <text x="660" y="379" class="node-s">DrawComponent 骨架 · 5×7字库</text>
+  <rect x="932" y="322" width="272" height="78" rx="8" class="node"/>
+  <text x="944" y="344" class="node-t">字库 UTF-8 [M7]</text>
+  <text x="944" y="362" class="node-s">解码+fetch钩子 · 缺字画框</text>
+  <text x="944" y="379" class="node-s">无钩子回退 5×7</text>
+  <rect x="648" y="412" width="272" height="78" rx="8" class="node"/>
+  <text x="660" y="434" class="node-t">HAL 四回调 [M1]</text>
+  <text x="660" y="452" class="node-s">draw_pixel/clear/refresh/get_time</text>
+  <text x="660" y="469" class="node-s">缺一不可（Init 校验）· L1</text>
+  <rect x="932" y="412" width="272" height="78" rx="8" class="node"/>
+  <text x="944" y="434" class="node-t">用户配置缝 [M8]</text>
+  <text x="944" y="452" class="node-s">240×160 · 10ms · 字号20</text>
+  <text x="944" y="469" class="node-s">全局默认事件表（Cancel→Pop）</text>
+  <rect x="648" y="502" width="178" height="78" rx="8" class="node"/>
+  <text x="660" y="524" class="node-t">矩形/时间 [M9]</text>
+  <text x="660" y="542" class="node-s">求交/空判/回绕差值</text>
+  <text x="660" y="559" class="node-s">直接复用，不另写</text>
+  <rect x="838" y="502" width="178" height="78" rx="8" class="node"/>
+  <text x="850" y="524" class="node-t">对齐断言 [M10]</text>
+  <text x="850" y="542" class="node-s">指针偏移编译期断言</text>
+  <text x="850" y="559" class="node-s">防 M0 HardFault</text>
+  <rect x="1028" y="502" width="176" height="78" rx="8" class="node"/>
+  <text x="1040" y="524" class="node-t">marquee [M15]</text>
+  <text x="1040" y="542" class="node-s">普通/超长两档限速</text>
+  <text x="1040" y="559" class="node-s">约20px/s · 见下方演示</text>
+  <!-- L1 红虚线：HAL → 左泄漏盒 -->
+  <path d="M648 445 C560 445 420 470 296 490" class="leakline"/>
+  <text x="430" y="438" class="leak-t">L1：HAL 无输入回调</text>
+</svg>
+<figcaption>总览：事件包（蓝点）沿“队列 → 五级路由 → 主循环”流动；绿圈为三阶段转圈（CSS keyframes）；红虚线为 3 个架构泄漏点。右区每个盒对应下方一个 &lt;details&gt;（M1/M3/M5/M6/M7/M8/M9/M10/M11/M12/M13/M14/M15）；支撑 M16–M18 在底部一行。</figcaption>
+</figure>
+
+<div class="zones">
+  <!-- ================= 左侧 · 输入层 ================= -->
+  <!-- M4 -->
+  <section class="zone in">
+    <h2>左侧 · 输入层</h2>
+    <p class="sub">物理键 → 事件 → 固定队列 → 五级路由。链条上 3 个泄漏点用红虚线标。</p>
+    <div class="chain">物理键 ──→ UI_NotifyEvent ──→ 环形队列[32] ──→ UI_Events 五级路由 ──→ UI_Proc/UI_Draw
+ (timestamp 为 0 则取 get_time() 补戳；满则静默丢弃 + 计数)</div>
+    <details class="mech" id="m4" open>
+      <summary><span class="tag">M4</span>事件路由<span class="one">固定队列 + 五级分发 + 阻塞弹窗拦截 —— inc/ui_event.h、src/ui_event.c、src/ui.c</span></summary>
+      <div class="body">
+        <ul>
+          <li>位置：<span class="code">inc/ui_event.h</span>、<span class="code">src/ui_event.c</span>（队列）、<span class="code">src/ui.c UI_Events</span>（五级分发）。<span class="vok">已核对</span></li>
+          <li>单一枚举：按键与自定义事件共用 <span class="code">UI_EventCode_t</span>，不再分 key/custom 两类。</li>
+          <li>队列：<span class="code">UI_EVENT_QUEUE_SIZE=32</span> 环形缓冲；<span class="code">Notify/Ex/At</span> 三入口，满丢弃计 <span class="code">UI_GetEventDropCount</span>。</li>
+          <li>五级（消费即停）：0 阻塞弹窗层（↑↓切Tab，其余进卡片 on_key，未消费也吞）→ 1 焦点组件（实例表→vtable）→ 2 页面表 → 3 内置导航 → 4 全局默认表。</li>
+          <li>Toast 例外：仅 Toast 的栈不冻结页面，键继续下发；其余任一非 TOAST 即冻结。</li>
+          <li>扩展：扩 <span class="code">UI_EventCode_t</span> / 加事件表行；<span class="code">END_EVENT_MAP={0}</span> 结尾，handler 返回 0 继续冒泡。</li>
+        </ul>
+      </div>
+    </details>
+    <div class="leak"><b>L1 · HAL不管输入（红虚线）。</b>HAL 仅 4 回调（<span class="code">inc/ui_interface.h</span> 已核对，无输入成员），输入必须由外部经 <span class="code">UI_NotifyEvent</span> 注入；模拟器在 Win32 消息中喂键，固件由串口/按键中断喂。<span class="vok">已核对</span></div>
+    <div class="leak"><b>L2 · 物理键进页面（F1–F3复用 / F5 / F6）。</b>编辑态内外 F1/F2/F3 含义不同（参数页标点 <span class="code">,/;/.</span> vs 页面功能），F5 查询备注、F6 调试页往返由页面事件表直解，无统一物理→逻辑键映射层。<span class="vno">固件页行为未核实</span>（本仓仅 demo 页，7 固件页在整机 <span class="code">04_Application/ui_pages</span>，按 AGENTS.md 转述）。</div>
+    <div class="leak"><b>L3 · ctx 随层变义。</b>同一 <span class="code">UI_EventHandler_t(evt, ctx)</span> 中 ctx 含义随分发层变化：独立组件=自身，列表项=所属 list，页面/全局=page，弹窗=popup（<span class="code">inc/ui_event.h:59-61</span> 注释原文）。<span class="vok">已核对</span></div>
+  </section>
+
+  <!-- ================= 中部 · 调度 ================= -->
+  <!-- M2 -->
+  <section class="zone mid">
+    <h2>中部 · 调度（主循环转圈）</h2>
+    <p class="sub">单线程事件驱动：Events → Proc → Draw，周而复始（绿圈 CSS keyframes 旋转 + 事件包流动画）。</p>
+    <details class="mech" id="m2" open>
+      <summary><span class="tag">M2</span>三阶段主循环<span class="one">UI_Events → UI_Proc → UI_Draw，按需刷新 —— src/ui.c</span></summary>
+      <div class="body">
+        <ul>
+          <li>位置：<span class="code">src/ui.c UI_Loop / UI_Events / UI_Proc / UI_Draw</span>，全局 <span class="code">g_ui（UI_Obj_t）</span> 持页栈/弹窗栈/裁剪区/刷新节拍。<span class="vok">已核对</span></li>
+          <li>Proc：先 <span class="code">UI_PopupTick</span>（过期标记→脱离→回调→释槽，两阶段防遍历中改栈），再调 <span class="code">page→proc</span> 业务。</li>
+          <li>Draw：页面组件 → <span class="code">page→draw</span> → <span class="code">UI_PopupDrawAll</span>（仅选中卡 + 右上点指示）→ <span class="code">refresh()</span>；<span class="code">need_refresh</span> 或 <span class="code">fresh_interval</span> 到点才画。</li>
+          <li>Init 防线：四回调缺一即拒初始化；<span class="code">popup_top=-1</span>（零初始化 0 会被误读为活槽）；<span class="code">clip_rect</span> 复位全屏。</li>
+          <li>切页保护：任一分发层回调内切页后，旧 page 后续分发全部跳过（<span class="code">current_page != page → continue</span>）。</li>
+          <li>扩展：页面 <span class="code">proc</span> + <span class="code">UI_RequestRefresh()</span> 即可加业务，不改循环。</li>
+        </ul>
+      </div>
+    </details>
+    <details class="mech" id="m-loop-note">
+      <summary><span class="tag">附</span>刷新门控与时间<span class="one">need_refresh / fresh_interval / get_time —— src/ui.c、inc/ui_user_def.h</span></summary>
+      <div class="body">
+        <ul>
+          <li><span class="code">need_refresh=1</span> 立即重绘；否则按 <span class="code">fresh_interval=10ms</span> 节流；时间差用 <span class="code">GET_TIME_DIFF</span>（回绕安全）。<span class="vok">已核对</span></li>
+          <li>事件戳：<span class="code">timestamp==0</span> 由 <span class="code">get_time()</span> 补填，保证排序与超时语义。</li>
+        </ul>
+      </div>
+    </details>
+    <p class="ptr">指针：固件 7 页（home / module_list / module / network / debug / switch / version）与整机仓库见底部 §7 指针区，本图不展开。</p>
+  </section>
+
+  <!-- ================= 右侧 · 呈现层 ================= -->
+  <section class="zone out">
+    <h2>右侧 · 呈现层</h2>
+    <p class="sub">页面栈 / 组件 / 列表 / 参数 / 弹窗 / TabBar / 画布 / 字库 / HAL / 配置 / 工具 / 断言 / marquee。</p>
+    <!-- M3 -->
+    <details class="mech" id="m3">
+      <summary><span class="tag">M3</span>页面栈与焦点环<span class="one">Push/Pop/Switch、焦点切换、页面事件表 —— inc/ui_page.h、src/ui_page.c</span></summary>
+      <div class="body">
+        <ul>
+          <li>位置：<span class="code">inc/ui_page.h</span>、<span class="code">src/ui_page.c</span>（<span class="code">UI_PagePushEx/Push/Pop/Switch</span> 均先 <span class="code">UI_PopupCloseByPage</span> 再调 <span class="code">exit</span>）。<span class="vok">已核对</span></li>
+          <li>页面=容器+调度器：生命周期 <span class="code">enter/exit/proc/draw</span> + 组件链表（焦点组）+ <span class="code">focused</span> + 事件表；不可 drawable 组件。</li>
+          <li>栈深 <span class="code">UI_PAGE_STACK_DEPTH=8</span>；根页 Pop 拒绝；Switch 只换栈顶不增长。</li>
+          <li>焦点环：<span class="code">FocusReset/Next/Prev</span>，切换即 <span class="code">RequestRefresh</span>；<span class="code">PageHandleNav</span> 只吃 ↑/←/↓/→，Enter/Cancel 留给组件与表。</li>
+          <li>扩展：页面生命周期回调 + 实例事件表；<span class="code">UI_PageIsActive</span> 供弹窗绑定页校验。</li>
+        </ul>
+      </div>
+    </details>
+    <!-- M5 -->
+    <details class="mech" id="m5">
+      <summary><span class="tag">M5</span>组件基类与 vtable<span class="one">首成员 UI_CompBase_t、静态虚表、flags —— inc/ui_component_base.h、src/ui_base.c</span></summary>
+      <div class="body">
+        <ul>
+          <li>位置：<span class="code">inc/ui_component_base.h</span>、<span class="code">src/ui_base.c</span>（<span class="code">UI_CompOnKey/OnKeyRaw</span> 先实例表后 vtable，已抽查核对）。<span class="vok">头文件已核对，实现体抽查</span></li>
+          <li>每类型一静态虚表（<span class="code">g_text/list/button/param/tabbar/popup_vtable</span>）：<span class="code">draw / on_key / on_focus</span>；新增组件按骨架扩展。</li>
+          <li>flags：FOCUSABLE / FOCUSED / SELECTED（容器内部操作态，路由层盲）/ HIDDEN（绘制·焦点·分发三跳过）。</li>
+          <li>分发两助手：<span class="code">OnKey</span>（带链表节点，页面路径）/ <span class="code">OnKeyRaw</span>（裸 base，弹窗与列表项转发，ctx=所属 list）。</li>
+          <li>实例：<b>文本</b>（<span class="code">ui_text.h</span>，无固有按键，聚焦可 marquee）/ <b>按钮</b>（<span class="code">ui_button.h</span>，结构同文本；焦点整块反白，Enter 全由实例表绑定）。按钮/文本为类型实例，复用本机制，不单独立机制。</li>
+        </ul>
+      </div>
+    </details>
+    <!-- M11 -->
+    <details class="mech" id="m11">
+      <summary><span class="tag">M11</span>列表操作态<span class="one">视口滚动、SELECTED 操作态、按键转发、滚动条 —— inc/ui_list.h、src/ui_list.c</span></summary>
+      <div class="body">
+        <ul>
+          <li>位置：<span class="code">inc/ui_list.h</span>、<span class="code">src/ui_list.c</span>；容器项持有任意组件（<span class="code">UI_ListItem_t.component</span>）。<span class="vok">头文件已核对</span> <span class="vno">实现体未逐行核对</span></li>
+          <li>Enter 进/出操作态：态内一切键先给焦点项（<span class="code">OnKeyRaw</span>，ctx=list），项不消费才回列表（↑↓滚、Enter/Cancel 出态、←→吞掉防误跳）。</li>
+          <li>态外仅 Enter 消费（进态），↑↓←→ 返回 0 落页面导航；选中可视化由项自绘（菜单式用 Param 行 + 常置 SELECTED）。</li>
+          <li>动态：<span class="code">InitDynamic + SetCount/SetCountEx(preserve_focus)/Clear/SetItemText</span>，固定容量零 malloc；滚动条只在内容超视口且让开加粗焦点边。</li>
+        </ul>
+      </div>
+    </details>
+    <!-- M12 -->
+    <details class="mech" id="m12">
+      <summary><span class="tag">M12</span>参数编辑器<span class="one">就地编辑、校验/提交、光标模式、反显范围 —— inc/ui_param.h、src/ui_param.c</span></summary>
+      <div class="body">
+        <ul>
+          <li>位置：<span class="code">inc/ui_param.h</span>、<span class="code">src/ui_param.c</span>；左 name 右 value，组件局部 <span class="code">editing</span> 态。<span class="vok">头文件已核对</span> <span class="vno">实现体未逐行核对</span></li>
+          <li><span class="code">value</span> 只在提交时写回，Cancel 无需快照；<span class="code">validate</span> 失败保持编辑态且不动原值。</li>
+          <li>按键：<span class="code">edit_key</span>（None=不可编辑）进编辑；数字/标点插入；<span class="code">cursor_move=0</span>  legacy（←退格）/ <span class="code">=1</span>（←→移、↑退格、↓删除）；功能键交页面。</li>
+          <li>显示：<span class="code">reverse_mode</span>（整行/仅名称反白）、<span class="code">dirty *</span>、<span class="code">value_suffix</span>（●/○）均不入编辑缓冲；作列表项时走操作态转发。</li>
+        </ul>
+      </div>
+    </details>
+    <!-- M13 -->
+    <details class="mech" id="m13">
+      <summary><span class="tag">M13</span>弹窗栈与统一 Tab<span class="one">固定池、优先级栈、bind_page、Toast 不冻结 —— inc/ui_popup.h、src/ui_popup.c</span></summary>
+      <div class="body">
+        <ul>
+          <li>位置：<span class="code">inc/ui_popup.h</span>、<span class="code">src/ui_popup.c</span>（池 <span class="code">s_popup_pool[UI_POPUP_MAX=8]</span>、栈升序、<span class="code">tab_index</span>，已抽查核对）。<span class="vok">头文件已核对，实现体抽查</span></li>
+          <li>只绘当前选中卡 + 右上点指示；卡片实色仅遮自身矩形（无全屏幕布），页面先画于底。</li>
+          <li><span class="code">ShowEx(bind_page,id)</span>：同 id 原地更新（保优先级/槽位/选中/on_close）；bind 非空须为活动页否则 NULL；满池挤掉最低优先级。</li>
+          <li>按键冻结见 M4 第 0 级；TOAST（INFO/BTN_NONE/超时自消）只占 tab 位不抢选中不冻页。</li>
+          <li>样式 TOAST/FILLED/TITLED/PROGRESS（不定式转圈 16 步/约1转/秒）；关闭序：移除 → on_close → confirm/cancel → 释槽（回调内可再 Show）。滑入演示见下方。</li>
+        </ul>
+      </div>
+    </details>
+    <!-- M14 -->
+    <details class="mech" id="m14">
+      <summary><span class="tag">M14</span>TabBar<span class="one">顶部标签切换与按键策略 —— inc/ui_tabbar.h、src/ui_tabbar.c</span></summary>
+      <div class="body">
+        <ul>
+          <li>位置：<span class="code">inc/ui_tabbar.h</span>、<span class="code">src/ui_tabbar.c</span>；当前项居中反色，←/→ 环切 + <span class="code">on_change</span>，其余键落页面导航（↓ 进下方组件）。<span class="vok">头文件已核对</span> <span class="vno">实现体未逐行核对</span></li>
+          <li>页面复用：调试页 输入/输出/读卡 三 tab 即本组件。<span class="vno">固件页实例未核实</span></li>
+        </ul>
+      </div>
+    </details>
+    <!-- M6 -->
+    <details class="mech" id="m6">
+      <summary><span class="tag">M6</span>画布裁剪与绘制原语<span class="one">*Clipped 原语、分层矩形裁剪、5×7 内置字库 —— inc/ui_canvas.h、src/ui_canvas.c</span></summary>
+      <div class="body">
+        <ul>
+          <li>位置：<span class="code">inc/ui_canvas.h</span>、<span class="code">src/ui_canvas.c</span>；<span class="code">Push/PopCanvas</span> 取交集存旧，叶节点 <span class="code">DrawPixelClipped</span> 先验裁剪区。<span class="vok">头文件已核对</span> <span class="vno">实现体未逐行核对</span></li>
+          <li>一切绘制走 <span class="code">*Clipped</span>；填充/圆/线/文皆经叶节点，天然守裁剪。</li>
+          <li>骨架 <span class="code">UI_DrawComponent</span>：Push → 边框（聚焦加粗）→ vtable 内容 → Pop；内容区统一 <span class="code">UI_CompContentRect</span>。</li>
+          <li>内置 5×7 点阵（<span class="code">g_font_map</span>，8px 一档缩放）；列表末行半露不压边框、选中滚入视口。</li>
+        </ul>
+      </div>
+    </details>
+    <!-- M7 -->
+    <details class="mech" id="m7">
+      <summary><span class="tag">M7</span>字库与 UTF-8<span class="one">UTF-8 解码、可选外部字库、缺字回退 —— inc/ui_font.h、src/ui_font.c、src/ui_canvas.c</span></summary>
+      <div class="body">
+        <ul>
+          <li>位置：<span class="code">inc/ui_font.h</span>、<span class="code">src/ui_font.c</span>；<span class="code">UI_SetFontOps(fetch)</span> 装钩，NULL 回退 5×7。<span class="vok">头文件已核对</span> <span class="vno">实现体未逐行核对</span></li>
+          <li><span class="code">UI_FontUtfDecode</span>（1–4 字节，非法→U+FFFD）；换行断行按字符边界；缺字画空心框。</li>
+          <li>来源：固件经 W25Qxx 取 20px（<span class="code">app_font.c</span> 整机仓），模拟器读 <span class="code">test/unifont20.bin</span>（.bin 不入库，缺失回退内置）。<span class="vno">整机侧与字库文件未核实</span></li>
+        </ul>
+      </div>
+    </details>
+    <!-- M1 -->
+    <details class="mech" id="m1">
+      <summary><span class="tag">M1</span>HAL 四回调<span class="one">draw_pixel / clear / refresh / get_time 隔离硬件 —— inc/ui_interface.h、src/ui.c</span></summary>
+      <div class="body">
+        <ul>
+          <li>位置：<span class="code">inc/ui_interface.h</span>（恰 4 函数指针）、<span class="code">src/ui.c UI_Init</span> 校验缺一即拒。<span class="vok">已核对</span></li>
+          <li>库只调这 4 个函数；替换实现即换目标（Win32 模拟器 / 固件屏驱），库零改动。</li>
+          <li>缺口见左侧 L1：不管输入，输入走 <span class="code">UI_NotifyEvent</span> 外部注入。</li>
+        </ul>
+      </div>
+    </details>
+    <!-- M8 -->
+    <details class="mech" id="m8">
+      <summary><span class="tag">M8</span>用户配置缝<span class="one">屏幕尺寸、刷新间隔、字号、全局默认事件 —— inc/ui_user_def.h、src/ui_user_def.c</span></summary>
+      <div class="body">
+        <ul>
+          <li>位置：<span class="code">inc/ui_user_def.h</span>、<span class="code">src/ui_user_def.c</span>（<span class="code">g_user_config</span> + <span class="code">UserDef_GetDefaultEvents</span>）。<span class="vok">已核对</span></li>
+          <li>240×160 / 10ms / 字号20；换目标只改此缝。全局默认表当前仅 <span class="code">eKeyCancel→UI_PagePop</span>。</li>
+          <li>marquee 两档时序常量亦在此头（<span class="code">UI_TEXT_SCROLL_*</span>，M15 共用）。</li>
+        </ul>
+      </div>
+    </details>
+    <!-- M9 -->
+    <details class="mech" id="m9">
+      <summary><span class="tag">M9</span>矩形与时间工具<span class="one">矩形求交、空判断、时间差（含回绕） —— inc/ui_common.h、src/ui_common.c</span></summary>
+      <div class="body">
+        <ul>
+          <li>位置：<span class="code">inc/ui_common.h</span>、<span class="code">src/ui_common.c</span>（<span class="code">RectMake/IsEmpty/Intersect</span>，32 位和防溢出）。<span class="vok">已核对</span></li>
+          <li><span class="code">GET_TIME_DIFF(start,end)</span> 回绕安全；裁剪/刷新/超时三处共用，直接复用不另写。</li>
+        </ul>
+      </div>
+    </details>
+    <!-- M10 -->
+    <details class="mech" id="m10">
+      <summary><span class="tag">M10</span>对齐断言<span class="one">编译期校验公共结构体指针偏移，防 M0 非对齐 fault —— inc/ui_align.h</span></summary>
+      <div class="body">
+        <ul>
+          <li>位置：<span class="code">inc/ui_align.h</span>（由 <span class="code">ui.h</span> 统一引入，随每个 TU 编译）。<span class="vok">已核对</span></li>
+          <li>公共结构体不再 <span class="code">#pragma pack</span>；含指针成员必须落指针对齐地址，否则 Cortex-M0 解引用 HardFault。</li>
+          <li>新增公共结构体时补断言（<span class="code">UI_ASSERT_PTR_ALIGNED / UI_ASSERT_FN_ALIGNED</span>）。</li>
+        </ul>
+      </div>
+    </details>
+    <!-- M15 -->
+    <details class="mech" id="m15">
+      <summary><span class="tag">M15</span>单行 marquee 节流<span class="one">普通/超长滚动分别限速，长文本降低刷新率 —— src/ui_canvas.c、inc/ui_user_def.h</span></summary>
+      <div class="body">
+        <ul>
+          <li>位置：<span class="code">src/ui_canvas.c UI_DrawTextHScrollClipped</span>（两档分支已抽查核对）、<span class="code">inc/ui_user_def.h</span> 时序常量。<span class="vok">抽查核对</span></li>
+          <li>普通溢出 1px/50ms；超长（文本 &gt; 2×内容宽）2px/100ms + 两端各 2s 停留，速度同约 20px/s 但刷屏减半。</li>
+          <li>相位由 <span class="code">(now-start)</span> 推算，重聚焦复位；不溢出直绘。演示见下方。</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+</div>
+
+<!-- ================= 底部 · 支撑 ================= -->
+<!-- M16 M17 M18 -->
+<section class="support">
+  <h2>底部 · 支撑（一行：测试 / 模拟器 / CI）</h2>
+  <p class="sub" style="font-size:12px;color:var(--muted)">库内零 malloc、容量编译期固定；正确性由三条支撑线兜底。</p>
+  <div class="sup3">
+    <details class="mech" id="m16">
+      <summary><span class="tag">M16</span>模拟器与固件页复用<span class="one">同一套固件页面在 Win32 模拟器运行 —— test/CMakeLists.txt、test/panel_app_stub.c</span></summary>
+      <div class="body">
+        <ul>
+          <li>位置：<span class="code">test/CMakeLists.txt</span>（<span class="code">PANEL_SIM_APP</span> 整机存在即复用 <span class="code">04_Application</span> 固件页，否则回退 <span class="code">test/pages</span> demo 页）、<span class="code">test/panel_app_stub.c</span>（async stub + 故障注入）。<span class="vok">条件分支已核对</span></li>
+          <li>启动：<span class="code">gui_lcd_test.exe --json UI.JSON</span> 跑 home→module→network→debug→switch→version 全流；功能演示 <span class="code">ui_feature_lab.exe</span>。</li>
+          <li>按键映射：方向/Enter/Esc→Cancel、F1/F2/F3、F4→Light、F5 查询、F6 调试、数字与 <span class="code">.,,;,,-</span> 标点。<span class="vno">映射表按 AGENTS.md 转述，未逐键核实</span></li>
+        </ul>
+      </div>
+    </details>
+    <details class="mech" id="m17">
+      <summary><span class="tag">M17</span>截图 / 走查 / 性能工具<span class="one">文档截图、真实窗口走查、绘制工作量基线 —— test/shot.c、test/doc_shots.c、test/ui_perf.c、scripts/</span></summary>
+      <div class="body">
+        <ul>
+          <li>位置：<span class="code">test/shot.c</span>、<span class="code">test/doc_shots.c</span>（20 张 <span class="code">docs/images</span> 由 <span class="code">scripts/gen_doc_images.ps1</span> 生成）、<span class="code">test/ui_perf.c</span>（绘制 hash/工作量）、<span class="code">scripts/walkthrough_sim.ps1</span>。<span class="vok">文件存在已核对</span></li>
+          <li>本图即复用本机制的“纯文档呈现”：只画架构，不碰库机制（T1-1 边界）。</li>
+          <li>头文件测试 <span class="code">test/ui_core_test.c</span> 42 例（一进程一例）与固件集成 <span class="code">panel_ui_test.c</span> 34 场景为改图回归网。<span class="vno">例数按规划基线转述，未重跑</span></li>
+        </ul>
+      </div>
+    </details>
+    <details class="mech" id="m18">
+      <summary><span class="tag">M18</span>双平台 CI<span class="one">Linux GCC + ASan/UBSan、Windows MSVC 严格告警 —— .github/workflows/gui.yml</span></summary>
+      <div class="body">
+        <ul>
+          <li>位置：<span class="code">.github/workflows/gui.yml</span>（两 job 全文已核对）。<span class="vok">已核对</span></li>
+          <li>linux-gcc-asan：Debug + <span class="code">-DGUI_STRICT_WARNINGS=ON</span> + ASan/UBSan → build → ctest。</li>
+          <li>windows-msvc：<span class="code">-DGUI_BUILD_SIMULATOR=OFF</span>（仅库+核心测试，固件页 tentative-array 属固件侧）。</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ================= 动效演示 ================= -->
+<section class="demo">
+  <h2>动效演示（纯 CSS keyframes · 断网可播）</h2>
+  <div class="demo2">
+    <div class="lcd">
+      <h3>弹窗滑入（M13 语义：只绘选中卡，无全屏幕布，页面底仍在）</h3>
+      <div class="pop-stage">
+        <div class="pop-page">页面底：模块设置 …<br>网络设置 …<br>IO调试 …</div>
+        <div class="pop-card"><div class="t">检查并更新 JSON？</div><div class="b"><span class="solid">确定</span><span>否</span></div></div>
+      </div>
+      <div class="toastbar">Toast 顶条：多行自动换行 · 超时自消 · 不冻页面</div>
+    </div>
+    <div class="lcd">
+      <h3>marquee 滚动（M15 语义：溢出才滚 · 两端停留 · 超长降刷）</h3>
+      <div class="marq-view"><span class="marq-txt">本地IP 192.168.10.233 —— 超长参数名滚动演示 ABCDEFG</span></div>
+      <div class="marq-note">普通溢出 1px/50ms；超长 2px/100ms + 两端 2s 停留，速度同约 20px/s。本演示为 CSS 示意，时序以 UI_TEXT_SCROLL_* 为准。</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h3 style="font-size:14px;color:var(--ink)">核对说明（开工 git status + 只读核对，不提交）</h3>
+  <table>
+    <tr><th>项</th><th>事实</th></tr>
+    <tr><td>分支卫生</td><td>develop clean（nothing to commit）；未建分支、未改库、未动规划文档。</td></tr>
+    <tr><td>已核对（一句话有源）</td><td>M1 ui_interface.h 全文；M2 ui.c 全文；M3 ui_page.h 全文 + ui_page.c 符号抽查；M4 三文件全文（QUEUE 32、五级链、Toast 例外）；M5/M6/M7/M8/M9/M10/M11/M12/M13/M14 头文件全文 + ui_base.c、ui_page.c、ui_popup.c、ui_canvas.c 关键符号抽查；M16 CMake 条件分支；M17 文件存在；M18 gui.yml 全文。</td></tr>
+    <tr><td>未核实（臆测处）</td><td>L2 及 M14/M16 中固件 7 页行为（F1–F3 复用、F5 查询、F6 调试往返、debug 三 tab 数据推送）：固件页在整机 04_Application，本仓仅 demo 页，按 AGENTS.md/README.md 转述。M7 整机字库源与 unifont20.bin 缺失回退未实测。M11/M12/M6/M7 实现体未逐行核对，契约以头文件为准。测试例数（42/34）按规划基线转述，未重跑 ctest。</td></tr>
+    <tr><td>指针（不展开）</td><td>固件 7 页与整机仓库见规划文档 §7；本图 18 机制编号 Mx 与 §0 机制登记行一一对应。</td></tr>
+  </table>
+</footer>
+
+</body>
+</html>
