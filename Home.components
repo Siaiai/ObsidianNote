@@ -1,0 +1,707 @@
+{
+  "components": [
+    {
+      "id": "40c6ac57-5fe8-419d-acee-b2e0f469af2c",
+      "type": "multi",
+      "titleAlign": "center",
+      "tabTitle": "",
+      "maxWidthRatio": -1,
+      "showBorder": false,
+      "showTitle": true,
+      "showShadow": false,
+      "createAt": "2025-12-29T08:53:31.929Z",
+      "updateAt": "2026-11-20T05:37:02.789Z",
+      "components": [
+        {
+          "componentId": "cbef14d4-9466-4ec4-a5f3-242bd680db97",
+          "layout": {
+            "mobile": {
+              "x": 0,
+              "y": 0,
+              "w": 4,
+              "h": 4
+            },
+            "laptop": {
+              "x": 6,
+              "y": 10,
+              "w": 2,
+              "h": 9
+            }
+          }
+        },
+        {
+          "componentId": "d1d1a0d9-720f-40ca-9350-9416364f7e6b",
+          "layout": {
+            "mobile": {
+              "x": 0,
+              "y": 16,
+              "w": 4,
+              "h": 4
+            },
+            "laptop": {
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 10
+            }
+          }
+        },
+        {
+          "componentId": "fe79e9b3-6b6f-474b-9231-2990e2752e1f",
+          "layout": {
+            "mobile": {
+              "x": 0,
+              "y": 20,
+              "w": 4,
+              "h": 4
+            },
+            "laptop": {
+              "x": 0,
+              "y": 10,
+              "w": 6,
+              "h": 54
+            }
+          }
+        },
+        {
+          "componentId": "4b19234d-8a80-4956-850e-ea9ea5713b61",
+          "layout": {
+            "mobile": {
+              "x": 0,
+              "y": 4,
+              "w": 4,
+              "h": 4
+            },
+            "laptop": {
+              "x": 6,
+              "y": 19,
+              "w": 6,
+              "h": 17
+            }
+          }
+        },
+        {
+          "componentId": "a189052d-4164-4b6e-8784-f6885fd490e2",
+          "layout": {
+            "mobile": {
+              "x": 0,
+              "y": 8,
+              "w": 4,
+              "h": 4
+            },
+            "laptop": {
+              "x": 8,
+              "y": 10,
+              "w": 1,
+              "h": 2
+            }
+          }
+        },
+        {
+          "componentId": "02a226b1-04cd-45d2-9b9c-d51cb997765f",
+          "layout": {
+            "mobile": {
+              "x": 0,
+              "y": 12,
+              "w": 4,
+              "h": 4
+            },
+            "laptop": {
+              "x": 6,
+              "y": 36,
+              "w": 6,
+              "h": 28
+            }
+          }
+        }
+      ],
+      "layoutType": "grid",
+      "locked": false,
+      "layoutOptions": {},
+      "darkBorderColor": "#5828c1"
+    },
+    {
+      "id": "cbef14d4-9466-4ec4-a5f3-242bd680db97",
+      "type": "chart",
+      "titleAlign": "center",
+      "tabTitle": "",
+      "maxWidthRatio": -1,
+      "showBorder": true,
+      "showTitle": true,
+      "showShadow": true,
+      "createAt": "2025-12-29T09:21:50.954Z",
+      "updateAt": "2026-08-01T17:54:52.837Z",
+      "chartType": "heatmap",
+      "filter": {
+        "id": "da9ff79b-182a-432d-88e4-687e9b715cfc",
+        "type": "group",
+        "operator": "and",
+        "conditions": [
+          {
+            "id": "e66e43fd-0abb-41bb-b284-e5d18f6e5d87",
+            "type": "filter",
+            "operator": "contains_any",
+            "property": "类型",
+            "value": [
+              "方案",
+              "开发",
+              "领域",
+              "日记",
+              "文章",
+              "项目"
+            ],
+            "conditions": []
+          }
+        ]
+      },
+      "labelFormat": "$none",
+      "series": [
+        {
+          "id": "c7c48a63-b2a0-49d0-99e1-ace2eff7d0ad",
+          "name": "$file_count",
+          "precision": 2
+        }
+      ],
+      "sortField": "xAxisValue",
+      "sortOrder": "asc",
+      "maxHeight": 500,
+      "chartColorSet": "default_heatmap_colorset",
+      "chartLabelPosition": "top",
+      "enableMarkLine": false,
+      "markLineValue": 20,
+      "showDataValue": false,
+      "valueScaleStartFromZero": true,
+      "smoothLine": false,
+      "fillArea": false,
+      "options": {
+        "minValue": 1,
+        "maxValue": 10,
+        "cellSize": 16,
+        "numberOfSegments": 4,
+        "fullWidth": false,
+        "showSplitLine": false,
+        "hideChartLabel": true,
+        "firstDayOfWeek": 1,
+        "dateRange": {
+          "type": "latest",
+          "latestValue": "90",
+          "latestUnit": "day"
+        }
+      },
+      "title": "🔆一以恒为志，时光不负心。",
+      "categoryProperty": "${file.ctime}"
+    },
+    {
+      "id": "d1d1a0d9-720f-40ca-9350-9416364f7e6b",
+      "type": "time",
+      "titleAlign": "center",
+      "tabTitle": "",
+      "maxWidthRatio": -1,
+      "showBorder": true,
+      "showTitle": true,
+      "showShadow": true,
+      "createAt": "2026-01-03T15:36:44.702Z",
+      "updateAt": "2026-01-03T15:57:28.493Z",
+      "showLunar": true,
+      "hideDateInfo": true,
+      "hideSeconds": false,
+      "hideProgress": false,
+      "semanticTime": true,
+      "backgroundImage": {
+        "url": "资源/插图/you-zi-ran-yuan-su-de-piao-liang-fang-zi.jpg"
+      }
+    },
+    {
+      "id": "fe79e9b3-6b6f-474b-9231-2990e2752e1f",
+      "type": "multi",
+      "titleAlign": "center",
+      "tabTitle": "",
+      "maxWidthRatio": -1,
+      "showBorder": true,
+      "showTitle": true,
+      "showShadow": true,
+      "createAt": "2026-01-03T19:35:17.901Z",
+      "updateAt": "2026-01-09T03:17:27.787Z",
+      "components": [
+        {
+          "componentId": "7b4fa2d2-1ffb-4d4d-8652-ee12279b5428"
+        }
+      ],
+      "layoutType": "tab",
+      "locked": false,
+      "layoutOptions": {}
+    },
+    {
+      "id": "7b4fa2d2-1ffb-4d4d-8652-ee12279b5428",
+      "type": "dynamicDataView",
+      "titleAlign": "center",
+      "tabTitle": "工作任务看板",
+      "maxWidthRatio": -1,
+      "showBorder": false,
+      "showTitle": true,
+      "showShadow": false,
+      "createAt": "2026-01-03T19:35:48.904Z",
+      "updateAt": "2026-11-20T06:00:19.635Z",
+      "viewType": "kanban",
+      "newPageNameFormat": "",
+      "properties": [
+        {
+          "id": "__componentsTitleProperty_0x7c00",
+          "name": "文件名",
+          "type": "text",
+          "isShow": true,
+          "wrap": false,
+          "options": {}
+        },
+        {
+          "id": "5f6c6613-7237-4128-888f-c88256f4dbf5",
+          "name": "完成",
+          "isShow": true,
+          "type": "button",
+          "options": {
+            "action": {
+              "type": "updateProperty",
+              "properties": [
+                {
+                  "id": "798eac02-f844-4687-9a2e-dc5573f447bb",
+                  "name": "完成时间",
+                  "type": "string",
+                  "value": "{{date:YYYY-MM-DDTHH:mm:ss}}",
+                  "valueSource": "constant",
+                  "modifier": "replaceValue"
+                },
+                {
+                  "id": "972e61ab-8037-4700-b581-5a46930a1d23",
+                  "name": "状态",
+                  "type": "string",
+                  "value": "完成",
+                  "valueSource": "constant",
+                  "modifier": "replaceValue"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "3ed3c6e2-fe17-4f85-a332-04be5a3385e9",
+          "name": "截止时间",
+          "isShow": true,
+          "type": "datetime",
+          "options": {}
+        },
+        {
+          "id": "acc23dd0-aa5f-4031-a40f-83dd34769608",
+          "name": "待办事项",
+          "isShow": true,
+          "type": "taskList",
+          "options": {
+            "showTaskList": false,
+            "showAllTasks": false,
+            "hideTaskFields": true,
+            "timeRecordStyle": "none",
+            "insertPosition": {
+              "position": "BottomUnderHeading",
+              "headingLine": "## 待办列表"
+            }
+          }
+        }
+      ],
+      "templates": [],
+      "groups": [
+        {
+          "id": "待办",
+          "name": "待办",
+          "items": [
+            "工作/吊挂操作面板/260206本地记录语言.md",
+            "工作/吊挂操作面板/260106超范围字符显示.md"
+          ]
+        },
+        {
+          "id": "进行",
+          "name": "进行",
+          "items": [
+            "工作/S3吊挂控制器/261020立冠RGV料箱站位硬件参考.md",
+            "工作/吊挂操作面板/260918V061面板增加功能.md",
+            "工作/SR3读卡器/260918读卡器固定衣架号沟通.md",
+            "工作/分拣操作面板/260401S3分拣面板.md",
+            "工作/GUI/260707GUI.md"
+          ]
+        }
+      ],
+      "colorfulGroups": true,
+      "viewOptions": {
+        "openPageIn": "modal",
+        "openPageAfterCreate": false,
+        "itemSize": "components--page-card-medium",
+        "showPropertyName": false,
+        "showAllProperties": false,
+        "items": [],
+        "cover": {
+          "type": "none",
+          "source": "default",
+          "fit": "contains",
+          "layout": "components--page-card-cover-landscape",
+          "position": "top"
+        },
+        "pinFiltersToMenuBar": false,
+        "hideHeaderMenu": false,
+        "showGrid": false,
+        "heightType": "auto",
+        "heightValue": 600
+      },
+      "groupStates": {
+        "sort": "nameAsc",
+        "format": "none",
+        "statics": [],
+        "orders": [],
+        "hiddens": [],
+        "collapseds": []
+      },
+      "title": "工作任务看板",
+      "filter": {
+        "id": "4ae5ad30-65b1-4ab5-a9be-51ac4e2117e2",
+        "type": "group",
+        "operator": "and",
+        "conditions": [
+          {
+            "id": "a0ef27ea-8832-4534-8580-9434a4de7468",
+            "type": "filter",
+            "operator": "equals",
+            "property": "领域",
+            "value": "工作",
+            "conditions": []
+          }
+        ]
+      },
+      "groupBy": "状态",
+      "loadLimitPerPage": "10",
+      "sort": {
+        "orders": [
+          {
+            "id": "a5e0e752-8807-4aca-b102-11fefa296581",
+            "property": "创建时间",
+            "direction": "desc",
+            "disabled": false
+          },
+          {
+            "id": "8ad94f04-b09c-41d5-8850-fcab7540bfd3",
+            "property": "截止时间",
+            "direction": "asc",
+            "disabled": false
+          }
+        ]
+      },
+      "newPageLocation": {
+        "location": ""
+      }
+    },
+    {
+      "id": "4b19234d-8a80-4956-850e-ea9ea5713b61",
+      "type": "multi",
+      "titleAlign": "center",
+      "tabTitle": "",
+      "maxWidthRatio": -1,
+      "showBorder": true,
+      "showTitle": true,
+      "showShadow": true,
+      "createAt": "2026-08-01T10:51:59.459Z",
+      "updateAt": "2026-08-01T13:57:07.169Z",
+      "components": [
+        {
+          "componentId": "5fc56757-1ff1-4902-b556-7ea292b1a418"
+        },
+        {
+          "componentId": "4eb9073a-fc5a-4952-a760-4f79462453c4"
+        }
+      ],
+      "layoutType": "tab",
+      "locked": false,
+      "layoutOptions": {}
+    },
+    {
+      "id": "5fc56757-1ff1-4902-b556-7ea292b1a418",
+      "type": "dynamicDataView",
+      "titleAlign": "center",
+      "tabTitle": "",
+      "maxWidthRatio": -1,
+      "showBorder": false,
+      "showTitle": true,
+      "showShadow": false,
+      "createAt": "2026-08-01T11:06:40.998Z",
+      "updateAt": "2026-08-01T13:46:03.860Z",
+      "viewType": "timeline",
+      "newPageNameFormat": "{{date:YYYYMMDDHHmmss}} ",
+      "properties": [
+        {
+          "id": "__componentsTitleProperty_0x7c00",
+          "name": "文件名",
+          "type": "text",
+          "isShow": true,
+          "wrap": false,
+          "options": {}
+        }
+      ],
+      "templates": [],
+      "groups": [],
+      "colorfulGroups": false,
+      "viewOptions": {
+        "openPageIn": "tab",
+        "openPageAfterCreate": true,
+        "items": [],
+        "pinFiltersToMenuBar": false,
+        "hideHeaderMenu": false,
+        "showGrid": false,
+        "heightType": "auto",
+        "heightValue": 600,
+        "dateProperty": "创建时间",
+        "endDateProperty": "截止时间"
+      },
+      "groupStates": {
+        "sort": "nameAsc",
+        "statics": [],
+        "orders": [],
+        "hiddens": [],
+        "collapseds": []
+      },
+      "filter": {
+        "id": "5e1a7301-737f-4039-a874-ac78b3d027b1",
+        "type": "group",
+        "operator": "and",
+        "conditions": [
+          {
+            "id": "a2e57289-1656-4730-a65e-84183c735a9a",
+            "type": "filter",
+            "operator": "equals",
+            "property": "领域",
+            "value": "工作",
+            "conditions": []
+          },
+          {
+            "id": "1cf9afa7-8e43-4043-8f2a-8d647d539cb0",
+            "type": "filter",
+            "operator": "equals",
+            "property": "状态",
+            "value": "进行",
+            "conditions": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "a189052d-4164-4b6e-8784-f6885fd490e2",
+      "type": "card",
+      "titleAlign": "center",
+      "tabTitle": "",
+      "maxWidthRatio": -1,
+      "showBorder": true,
+      "showTitle": true,
+      "showShadow": true,
+      "createAt": "2026-08-01T13:56:09.677Z",
+      "updateAt": "2026-08-01T13:56:50.858Z",
+      "title": "工作来啦~",
+      "description": "",
+      "coverFit": "cover",
+      "coverPosition": "left",
+      "clickAction": {
+        "type": "OpenForm",
+        "id": "dbc6f511-30b8-4e5e-8a3c-eeda0f16bacf",
+        "options": {
+          "filePath": "资源/form-flow插件/form/工作任务.cform",
+          "fileName": "工作任务.cform"
+        }
+      },
+      "coverCoordinate": {
+        "x": "50%",
+        "y": "50%"
+      },
+      "icon": "Accessibility"
+    },
+    {
+      "id": "02a226b1-04cd-45d2-9b9c-d51cb997765f",
+      "type": "multi",
+      "titleAlign": "center",
+      "tabTitle": "",
+      "maxWidthRatio": -1,
+      "showBorder": true,
+      "showTitle": true,
+      "showShadow": true,
+      "createAt": "2026-08-01T13:58:03.077Z",
+      "updateAt": "2026-08-01T13:58:43.897Z",
+      "components": [
+        {
+          "componentId": "af750d44-0d16-4fea-9d70-bbe40cb441ee"
+        }
+      ],
+      "layoutType": "tab",
+      "locked": false,
+      "layoutOptions": {}
+    },
+    {
+      "id": "af750d44-0d16-4fea-9d70-bbe40cb441ee",
+      "type": "dynamicDataView",
+      "titleAlign": "center",
+      "tabTitle": "",
+      "maxWidthRatio": -1,
+      "showBorder": false,
+      "showTitle": true,
+      "showShadow": false,
+      "createAt": "2026-08-01T13:58:49.069Z",
+      "updateAt": "2026-08-01T13:59:40.458Z",
+      "viewType": "gallary",
+      "newPageNameFormat": "{{date:YYYYMMDDHHmmss}} ",
+      "properties": [
+        {
+          "id": "__componentsTitleProperty_0x7c00",
+          "name": "文件名",
+          "type": "text",
+          "isShow": true,
+          "wrap": false,
+          "options": {}
+        }
+      ],
+      "templates": [],
+      "groups": [],
+      "colorfulGroups": false,
+      "viewOptions": {
+        "openPageIn": "tab",
+        "openPageAfterCreate": true,
+        "items": [],
+        "pinFiltersToMenuBar": false,
+        "hideHeaderMenu": false,
+        "showGrid": false,
+        "heightType": "auto",
+        "heightValue": 600
+      },
+      "groupStates": {
+        "sort": "nameAsc",
+        "statics": [],
+        "orders": [],
+        "hiddens": [],
+        "collapseds": []
+      },
+      "filter": {
+        "id": "a5b449c3-0fb6-41b9-840e-ce9d9773babe",
+        "type": "group",
+        "operator": "and",
+        "conditions": [
+          {
+            "id": "c1178f6d-375a-4855-b859-a7231c0edff2",
+            "type": "filter",
+            "operator": "contains",
+            "property": "领域",
+            "value": "输出",
+            "conditions": []
+          },
+          {
+            "id": "3f5a8c54-a3b1-49d5-b4d4-c4c3eea12abd",
+            "type": "filter",
+            "operator": "not_contains",
+            "property": "领域",
+            "value": "[[输出]]",
+            "conditions": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "4eb9073a-fc5a-4952-a760-4f79462453c4",
+      "type": "dynamicDataView",
+      "titleAlign": "center",
+      "tabTitle": "",
+      "maxWidthRatio": -1,
+      "showBorder": false,
+      "showTitle": false,
+      "showShadow": false,
+      "createAt": "2026-08-11T19:59:10.857Z",
+      "updateAt": "2026-11-25T03:02:44.554Z",
+      "viewType": "calendar",
+      "newPageNameFormat": "{{date:YYYY-MM-DD}}",
+      "properties": [
+        {
+          "id": "__componentsTitleProperty_0x7c00",
+          "name": "文件名",
+          "type": "text",
+          "isShow": false,
+          "wrap": false,
+          "options": {}
+        },
+        {
+          "id": "f77bf1ac-1a77-4dc0-a0ad-2c7edf217849",
+          "name": "待办",
+          "isShow": true,
+          "type": "taskList",
+          "options": {
+            "showTaskList": true,
+            "showAllTasks": false,
+            "hideTaskFields": true,
+            "timeRecordStyle": "none",
+            "insertPosition": {
+              "position": "BottomUnderHeading",
+              "headingLine": "## 执行清单"
+            }
+          }
+        }
+      ],
+      "templates": [
+        {
+          "id": "e6731944-a6e7-4e5d-afd0-1be146b2176a",
+          "path": "资源/模板/日志模板-day.md",
+          "name": "日志模板-day.md",
+          "type": "normal"
+        }
+      ],
+      "groups": [],
+      "colorfulGroups": false,
+      "viewOptions": {
+        "openPageIn": "modal",
+        "openPageAfterCreate": true,
+        "itemSize": "components--page-card-medium",
+        "showPropertyName": false,
+        "showAllProperties": false,
+        "items": [],
+        "cover": {
+          "type": "none",
+          "source": "default",
+          "fit": "contains",
+          "layout": "components--page-card-cover-landscape",
+          "position": "top"
+        },
+        "pinFiltersToMenuBar": false,
+        "hideHeaderMenu": false,
+        "showGrid": false,
+        "heightType": "auto",
+        "heightValue": 600,
+        "calendarViewType": "week",
+        "dateProperty": "${file.basename}"
+      },
+      "groupStates": {
+        "sort": "nameAsc",
+        "statics": [],
+        "orders": [],
+        "hiddens": [],
+        "collapseds": []
+      },
+      "filter": {
+        "id": "cd0d0e14-d23e-444b-928b-1363b81a5c2f",
+        "type": "group",
+        "operator": "and",
+        "conditions": [
+          {
+            "id": "5145351e-661a-44e7-b0e3-d69b3f35ee50",
+            "type": "filter",
+            "operator": "contains",
+            "property": "类型",
+            "value": "日记",
+            "conditions": []
+          }
+        ]
+      },
+      "defaultTemplate": "e6731944-a6e7-4e5d-afd0-1be146b2176a",
+      "newPageLocation": {
+        "location": "日志"
+      }
+    }
+  ],
+  "rootComponentId": "40c6ac57-5fe8-419d-acee-b2e0f469af2c",
+  "version": 3.1
+}

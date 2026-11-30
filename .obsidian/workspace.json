@@ -1,0 +1,309 @@
+{
+  "main": {
+    "id": "8144a3e117100c31",
+    "type": "split",
+    "children": [
+      {
+        "id": "ffd67ce0f36da127",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "090bbd347c2015c9",
+            "type": "leaf",
+            "state": {
+              "type": "components-file-view",
+              "state": {
+                "file": "Home.components"
+              },
+              "icon": "gantt-chart",
+              "title": "Home"
+            }
+          },
+          {
+            "id": "717cff152b51c9fe",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "工作/S3吊挂控制器/261029S3维护.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "261029S3维护"
+            }
+          },
+          {
+            "id": "04cc04035bf29008",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "工作/分拣操作面板/分拣调试面板操作说明书.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "分拣调试面板操作说明书"
+            }
+          },
+          {
+            "id": "fc6cf647dcd2430f",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "工作/GUI/260707GUI规划文档.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "260707GUI规划文档"
+            }
+          },
+          {
+            "id": "cd3ccb97dda0c1f2",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "工作/GUI/260707GUI规划文档.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "260707GUI规划文档"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "a8f62e42115858a8",
+    "type": "split",
+    "children": [
+      {
+        "id": "cdcfe34af8786d29",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "b829724642963ce8",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "fa3fa67ead6f10db",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "45b87c776e9390a5",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 335.5124969482422
+  },
+  "right": {
+    "id": "4eac89cb2e16be17",
+    "type": "split",
+    "children": [
+      {
+        "id": "0ba7d86afab2009a",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "1b217b3672081d93",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Home.components",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "反向链接"
+            }
+          },
+          {
+            "id": "e55eda413ed79ab4",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Home.components",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "出链"
+            }
+          },
+          {
+            "id": "a525475894eef1ed",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "3cb4e89c5928b2bb",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
+            }
+          },
+          {
+            "id": "eaf7549c765d6f9b",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "工作/分拣操作面板/260401S3分拣面板.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "大纲"
+            }
+          },
+          {
+            "id": "e9b5bb104a3d1734",
+            "type": "leaf",
+            "state": {
+              "type": "mermaid-toolbar-view",
+              "state": {},
+              "icon": "trident-custom",
+              "title": "Mermaid Toolbar"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false,
+      "bases:新建数据库": false,
+      "obsidian-git:Open Git source control": false,
+      "components:AI 对话（新标签页）": false,
+      "mermaid-tools:Open Mermaid Toolbar": false,
+      "pkmer:Open Pkmer Market": false,
+      "drawio:Launch draw.io editor": false
+    }
+  },
+  "active": "090bbd347c2015c9",
+  "lastOpenFiles": [
+    "工作/分拣操作面板/~$调试面板操作说明书.docx",
+    "工作/S3吊挂控制器/261029S3维护.md",
+    "Home.components",
+    "工作/分拣操作面板/分拣调试面板操作说明书.md",
+    "工作/GUI/260707GUI架构图.html",
+    "工作/分拣操作面板/260401S3分拣面板.md",
+    "工作/GUI/260707GUI规划文档.md",
+    "260707GUI.md",
+    "RD0313_指令指南.md",
+    "工作/S3全封闭轨道/261127多进站.md",
+    "工作/S3全封闭轨道/261118全封闭轨道维护.md",
+    "工作/S3全封闭轨道/261127结构体字段与函数名对账.md",
+    "工作/分拣操作面板/附件/05-module-page.png",
+    "工作/分拣操作面板/附件/22-reset-toast.png",
+    "工作/分拣操作面板/附件/21-advanced-confirm.png",
+    "工作/分拣操作面板/附件/20-advanced.png",
+    "工作/分拣操作面板/附件/19-version-json.png",
+    "工作/分拣操作面板/附件/18-version.png",
+    "工作/分拣操作面板/附件/17-debug-reader.png",
+    "工作/分拣操作面板/附件/16-debug-output.png",
+    "工作/分拣操作面板/附件/15-debug-switch-confirm.png",
+    "工作/分拣操作面板/附件/14-debug-input.png",
+    "工作/分拣操作面板/附件",
+    "工作/S3全封闭轨道/261127OBJ全量对账.md",
+    "工作/S3全封闭轨道/261118全封闭避让上报.md",
+    "工作/S3全封闭轨道/260714自动出衣增加时长-定制.md",
+    "工作/S3全封闭轨道/261127T2-5多进站差异与端口清单.md",
+    "工作/S3全封闭轨道/261127合线回归develop独有改动.md",
+    "工作/S3全封闭轨道/261127多进站逻辑清单.md",
+    "工作/S3全封闭轨道/261127多进站功能清单.md",
+    "工作/S3全封闭轨道/260128全封闭轨道新加机制与待测试项.md",
+    "领域/工作.md",
+    "工作/S3全封闭轨道/261126T6-1核对面5走查.md",
+    "工作/S3全封闭轨道/261125V3合并冲突记录.md",
+    "工作/S3全封闭轨道/261126V3重做方案与机制归属.md",
+    "工作/S3全封闭轨道/261126V2回归判据表.md",
+    "工作/S3全封闭轨道/261126差异归属表.md",
+    "工作/S3全封闭轨道/261126V2全封闭机制清单.md",
+    "工作/S3全封闭轨道/261126V2机制全量清单.md",
+    "资源/form-flow插件/form/个人项目.cform",
+    "资源/form-flow插件/form/个人笔记.cform",
+    "资源/form-flow插件/form/工作项目.cform",
+    "资源/form-flow插件/form/学习项目.cform",
+    "资源/form-flow插件/form/学习笔记.cform",
+    "工作/S3全封闭轨道/261118全封闭轨道维护.md~RF6efcdb6.TMP"
+  ]
+}
