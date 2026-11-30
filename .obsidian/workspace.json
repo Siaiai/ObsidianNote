@@ -20,6 +20,20 @@
             }
           },
           {
+            "id": "717cff152b51c9fe",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "工作/S3吊挂控制器/261029S3维护.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "261029S3维护"
+            }
+          },
+          {
             "id": "04cc04035bf29008",
             "type": "leaf",
             "state": {
@@ -61,8 +75,7 @@
               "title": "260707GUI规划文档"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -245,13 +258,14 @@
       "drawio:Launch draw.io editor": false
     }
   },
-  "active": "04cc04035bf29008",
+  "active": "090bbd347c2015c9",
   "lastOpenFiles": [
+    "工作/S3吊挂控制器/261029S3维护.md",
+    "Home.components",
+    "工作/分拣操作面板/分拣调试面板操作说明书.md",
     "工作/分拣操作面板/~$调试面板操作说明书.docx",
     "工作/GUI/260707GUI架构图.html",
     "工作/分拣操作面板/260401S3分拣面板.md",
-    "Home.components",
-    "工作/分拣操作面板/分拣调试面板操作说明书.md",
     "工作/GUI/260707GUI规划文档.md",
     "260707GUI.md",
     "RD0313_指令指南.md",
@@ -285,13 +299,11 @@
     "工作/S3全封闭轨道/261126差异归属表.md",
     "工作/S3全封闭轨道/261126V2全封闭机制清单.md",
     "工作/S3全封闭轨道/261126V2机制全量清单.md",
-    "工作/S3全封闭轨道/261126重做基线-冲突面.md",
     "资源/form-flow插件/form/个人项目.cform",
     "资源/form-flow插件/form/个人笔记.cform",
     "资源/form-flow插件/form/工作项目.cform",
     "资源/form-flow插件/form/学习项目.cform",
     "资源/form-flow插件/form/学习笔记.cform",
-    "工作/S3全封闭轨道/261118全封闭轨道维护.md~RF6efcdb6.TMP",
-    "资源/form-flow插件/form/工作任务.cform"
+    "工作/S3全封闭轨道/261118全封闭轨道维护.md~RF6efcdb6.TMP"
   ]
 }
