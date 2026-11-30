@@ -8,17 +8,15 @@
         "type": "tabs",
         "children": [
           {
-            "id": "997e5268abb14ee6",
+            "id": "090bbd347c2015c9",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "components-file-view",
               "state": {
-                "file": "工作/S3全封闭轨道/261127多进站.md",
-                "mode": "preview",
-                "source": false
+                "file": "Home.components"
               },
-              "icon": "lucide-file",
-              "title": "261127多进站"
+              "icon": "gantt-chart",
+              "title": "Home"
             }
           }
         ]
@@ -204,11 +202,13 @@
       "drawio:Launch draw.io editor": false
     }
   },
-  "active": "997e5268abb14ee6",
+  "active": "090bbd347c2015c9",
   "lastOpenFiles": [
+    "RD0313_指令指南.md",
+    "Home.components",
+    "工作/S3全封闭轨道/261127多进站.md",
     "工作/S3全封闭轨道/261118全封闭轨道维护.md",
     "工作/分拣操作面板/分拣调试面板操作说明书.md",
-    "工作/S3全封闭轨道/261127多进站.md",
     "工作/S3全封闭轨道/261127结构体字段与函数名对账.md",
     "工作/分拣操作面板/附件/05-module-page.png",
     "工作/分拣操作面板/附件/22-reset-toast.png",
@@ -222,7 +222,6 @@
     "工作/分拣操作面板/附件/14-debug-input.png",
     "工作/分拣操作面板/附件",
     "工作/S3全封闭轨道/261127OBJ全量对账.md",
-    "Home.components",
     "工作/S3全封闭轨道/261118全封闭避让上报.md",
     "工作/S3全封闭轨道/260714自动出衣增加时长-定制.md",
     "工作/S3全封闭轨道/261127T2-5多进站差异与端口清单.md",
@@ -243,7 +242,6 @@
     "工作/S3全封闭轨道/261124V3重构方案.md",
     "日志/2026-11-25.md",
     "资源/模板/日志模板-day.md",
-    "日志/2026-02-10.md",
     "资源/form-flow插件/form/个人项目.cform",
     "资源/form-flow插件/form/个人笔记.cform",
     "资源/form-flow插件/form/工作项目.cform",
