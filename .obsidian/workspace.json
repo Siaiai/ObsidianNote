@@ -11,12 +11,14 @@
             "id": "090bbd347c2015c9",
             "type": "leaf",
             "state": {
-              "type": "components-file-view",
+              "type": "markdown",
               "state": {
-                "file": "Home.components"
+                "file": "个人/Tooless/260907Tooless规划.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "gantt-chart",
-              "title": "Home"
+              "icon": "lucide-file",
+              "title": "260907Tooless规划"
             }
           },
           {
@@ -47,8 +49,7 @@
               "title": "260707GUI规划文档"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -231,16 +232,18 @@
       "drawio:Launch draw.io editor": false
     }
   },
-  "active": "fc6cf647dcd2430f",
+  "active": "090bbd347c2015c9",
   "lastOpenFiles": [
+    "个人/项目/Tooless.md",
+    "个人/Tooless/260907Tooless规划.md",
+    "Home.components",
+    "工作/GUI/260707GUI规划文档.md",
     "工作/S3全封闭轨道/261118全封闭轨道维护.md.bak-20261207",
     "工作/S3全封闭轨道/261118全封闭轨道维护.md.bak-20261203",
     "工作/S3全封闭轨道/261118全封闭轨道维护-SIA-R9000P.md",
     "工作/S3全封闭轨道/261201多进站验收测试-SIA-R9000P.md",
     "工作/S3全封闭轨道/261201多进站验收测试.md",
     "工作/GUI/260707GUI架构图.html",
-    "Home.components",
-    "工作/GUI/260707GUI规划文档.md",
     "260707GUI.md",
     "RD0313_指令指南.md",
     "工作/S3全封闭轨道/261127多进站.md",
@@ -272,12 +275,10 @@
     "工作/S3全封闭轨道/261126V3重做方案与机制归属.md",
     "工作/S3全封闭轨道/261126V2回归判据表.md",
     "工作/S3全封闭轨道/261126差异归属表.md",
-    "工作/S3全封闭轨道/261126V2全封闭机制清单.md",
     "资源/form-flow插件/form/个人项目.cform",
     "资源/form-flow插件/form/个人笔记.cform",
     "资源/form-flow插件/form/工作项目.cform",
     "资源/form-flow插件/form/学习项目.cform",
-    "资源/form-flow插件/form/学习笔记.cform",
-    "工作/S3全封闭轨道/261118全封闭轨道维护.md~RF6efcdb6.TMP"
+    "资源/form-flow插件/form/学习笔记.cform"
   ]
 }
