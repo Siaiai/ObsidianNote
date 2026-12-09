@@ -11,5 +11,6 @@
   "strictLineBreaks": true,
   "attachmentFolderPath": "./",
   "alwaysUpdateLinks": true,
-  "newFileLocation": "root"
+  "newFileLocation": "root",
+  "promptDelete": false
 }
