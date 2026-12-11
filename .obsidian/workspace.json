@@ -11,12 +11,14 @@
             "id": "c3d6413bf71a741f",
             "type": "leaf",
             "state": {
-              "type": "components-file-view",
+              "type": "markdown",
               "state": {
-                "file": "Home.components"
+                "file": "未命名.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "gantt-chart",
-              "title": "Home"
+              "icon": "lucide-file",
+              "title": "未命名"
             }
           },
           {
@@ -89,8 +91,7 @@
               "title": "260401S3分拣面板"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -272,9 +273,10 @@
       "drawio:Launch draw.io editor": false
     }
   },
-  "active": "c392d9947ea809d4",
+  "active": "c3d6413bf71a741f",
   "lastOpenFiles": [
     "Home.components",
+    "未命名.md",
     "工作/S3全封闭轨道/260128全封闭轨道新加机制与待测试项.md",
     "工作/S3全封闭轨道/261118全封闭避让上报.md",
     "工作/S3全封闭轨道/261210多进站逻辑优化.md",
@@ -302,7 +304,6 @@
     "资源/form-flow插件/form/个人任务.cform",
     "个人/时序测试机",
     "资源/form-flow插件/form/个人项目.cform",
-    "工作/S3全封闭轨道/261118全封闭轨道维护-归档.md",
     "工作/S3全封闭轨道/261118全封闭轨道维护.md.bak-20261207",
     "工作/S3全封闭轨道/261118全封闭轨道维护.md.bak-20261203",
     "工作/GUI/260707GUI架构图.html",
