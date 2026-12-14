@@ -22,6 +22,18 @@
             }
           },
           {
+            "id": "70c72f061d34aca3",
+            "type": "leaf",
+            "state": {
+              "type": "components-file-view",
+              "state": {
+                "file": "Home.components"
+              },
+              "icon": "gantt-chart",
+              "title": "Home"
+            }
+          },
+          {
             "id": "c392d9947ea809d4",
             "type": "leaf",
             "state": {
@@ -91,7 +103,8 @@
               "title": "260401S3分拣面板"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -273,10 +286,10 @@
       "drawio:Launch draw.io editor": false
     }
   },
-  "active": "c3d6413bf71a741f",
+  "active": "70c72f061d34aca3",
   "lastOpenFiles": [
-    "Home.components",
     "未命名.md",
+    "Home.components",
     "工作/S3全封闭轨道/260128全封闭轨道新加机制与待测试项.md",
     "工作/S3全封闭轨道/261118全封闭避让上报.md",
     "工作/S3全封闭轨道/261210多进站逻辑优化.md",
