@@ -241,7 +241,7 @@
       "showTitle": true,
       "showShadow": false,
       "createAt": "2026-01-03T19:35:48.904Z",
-      "updateAt": "2026-12-09T05:39:41.267Z",
+      "updateAt": "2026-12-14T02:25:52.495Z",
       "viewType": "kanban",
       "newPageNameFormat": "",
       "properties": [
@@ -357,7 +357,9 @@
         "format": "none",
         "statics": [],
         "orders": [],
-        "hiddens": [],
+        "hiddens": [
+          "__$uncategorizedGroup"
+        ],
         "collapseds": []
       },
       "title": "工作任务看板",
