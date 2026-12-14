@@ -10,6 +10,7 @@
 - 2026-11-02 **T3** 查询脚本：300ms 轮询 + 卡号/Fail 统计｜结果：通过｜证据：py_compile + --selftest；用户 COM14 实测
 - 2026-11-25 **T4** 规划刷新：基线、契约、机制、风险按 RD0313 更新｜结果：通过｜证据：plan_lint 0 error / 1 warn
 - 2026-12-14 **T5** P1-8 升级帧 CRC：以 bootloader `crc16_usb`（Xorout 0xFFFF）为准，HEAD `3619bcb` 为错误提交、工作区正确；V2.0 exe 证为工作区构建｜结果：完成｜证据：exe 反汇编 `not bx` @0x140001B5B、PE 时间戳 2026-08-17 17:19:45、obj 时间链、旧指令串已不存在
+- 2026-12-14 **T5 收尾** CRC 修复提交 `6147f4d`（仅 `FirmwareUpdater.cpp` 1 行；`ReaderUpdater.cpp` 指令表仍未提交）｜结果：完成｜证据：`git log -1` 6147f4db… fix: 恢复 CRC16 xorOut=0xFFFF；未 push、未实机验证
 
 ## 关键决策
 
