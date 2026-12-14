@@ -411,84 +411,12 @@
       "updateAt": "2026-08-01T13:57:07.169Z",
       "components": [
         {
-          "componentId": "5fc56757-1ff1-4902-b556-7ea292b1a418"
-        },
-        {
           "componentId": "4eb9073a-fc5a-4952-a760-4f79462453c4"
         }
       ],
       "layoutType": "tab",
       "locked": false,
       "layoutOptions": {}
-    },
-    {
-      "id": "5fc56757-1ff1-4902-b556-7ea292b1a418",
-      "type": "dynamicDataView",
-      "titleAlign": "center",
-      "tabTitle": "",
-      "maxWidthRatio": -1,
-      "showBorder": false,
-      "showTitle": true,
-      "showShadow": false,
-      "createAt": "2026-08-01T11:06:40.998Z",
-      "updateAt": "2026-08-01T13:46:03.860Z",
-      "viewType": "timeline",
-      "newPageNameFormat": "{{date:YYYYMMDDHHmmss}} ",
-      "properties": [
-        {
-          "id": "__componentsTitleProperty_0x7c00",
-          "name": "文件名",
-          "type": "text",
-          "isShow": true,
-          "wrap": false,
-          "options": {}
-        }
-      ],
-      "templates": [],
-      "groups": [],
-      "colorfulGroups": false,
-      "viewOptions": {
-        "openPageIn": "tab",
-        "openPageAfterCreate": true,
-        "items": [],
-        "pinFiltersToMenuBar": false,
-        "hideHeaderMenu": false,
-        "showGrid": false,
-        "heightType": "auto",
-        "heightValue": 600,
-        "dateProperty": "创建时间",
-        "endDateProperty": "截止时间"
-      },
-      "groupStates": {
-        "sort": "nameAsc",
-        "statics": [],
-        "orders": [],
-        "hiddens": [],
-        "collapseds": []
-      },
-      "filter": {
-        "id": "5e1a7301-737f-4039-a874-ac78b3d027b1",
-        "type": "group",
-        "operator": "and",
-        "conditions": [
-          {
-            "id": "a2e57289-1656-4730-a65e-84183c735a9a",
-            "type": "filter",
-            "operator": "equals",
-            "property": "领域",
-            "value": "工作",
-            "conditions": []
-          },
-          {
-            "id": "1cf9afa7-8e43-4043-8f2a-8d647d539cb0",
-            "type": "filter",
-            "operator": "equals",
-            "property": "状态",
-            "value": "进行",
-            "conditions": []
-          }
-        ]
-      }
     },
     {
       "id": "a189052d-4164-4b6e-8784-f6885fd490e2",
