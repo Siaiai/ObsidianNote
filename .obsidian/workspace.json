@@ -25,12 +25,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "工作/S3吊挂控制器/261029S3维护.md",
+                "file": "工作/S3吊挂控制器/261029S3维护-框架.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "261029S3维护"
+              "title": "261029S3维护-框架"
             }
           },
           {
@@ -62,7 +62,7 @@
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -245,18 +245,18 @@
       "drawio:Launch draw.io editor": false
     }
   },
-  "active": "71207fa88f4cca18",
+  "active": "736a318302bc71e9",
   "lastOpenFiles": [
+    "工作/S3吊挂控制器/261029S3维护-框架.md",
+    "工作/S3吊挂控制器/261029S3维护.md",
     "工作/S3全封闭轨道/261118全封闭轨道维护-worklog.md",
     "工作/S3吊挂控制器/261029S3维护-worklog.md",
     "工作/S3全封闭轨道/261118全封闭轨道维护.md",
     "工作/SR3读卡器/261102SR3读卡器维护.md",
-    "工作/S3吊挂控制器/261029S3维护.md",
     "Home.components",
     "工作/SR3读卡器/261102SR3读卡器维护-worklog.md",
     "工作/SR3读卡器/260804SR3框架整理.md",
     "工作/S3全封闭轨道/261118全封闭轨道维护-框架.md",
-    "工作/S3吊挂控制器/261029S3维护-框架.md",
     "工作/S3全封闭轨道/261118全封闭避让上报.md",
     "工作/S3全封闭轨道/261118全封闭轨道维护-归档.md",
     "工作/S3全封闭轨道/261214环形仓.md",
