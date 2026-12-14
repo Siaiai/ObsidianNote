@@ -616,7 +616,7 @@
       "showTitle": false,
       "showShadow": false,
       "createAt": "2026-08-11T19:59:10.857Z",
-      "updateAt": "2026-11-25T03:02:44.554Z",
+      "updateAt": "2026-12-14T01:04:49.452Z",
       "viewType": "calendar",
       "newPageNameFormat": "{{date:YYYY-MM-DD}}",
       "properties": [
@@ -647,9 +647,9 @@
       ],
       "templates": [
         {
-          "id": "e6731944-a6e7-4e5d-afd0-1be146b2176a",
-          "path": "资源/模板/日志模板-day.md",
-          "name": "日志模板-day.md",
+          "id": "a8592265-ca3d-407c-9256-ab14e1095a25",
+          "path": "资源/模板/日志模板- 每日.md",
+          "name": "日志模板- 每日.md",
           "type": "normal"
         }
       ],
@@ -699,7 +699,7 @@
           }
         ]
       },
-      "defaultTemplate": "e6731944-a6e7-4e5d-afd0-1be146b2176a",
+      "defaultTemplate": "a8592265-ca3d-407c-9256-ab14e1095a25",
       "newPageLocation": {
         "location": "日志"
       }
