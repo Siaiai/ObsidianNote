@@ -75,8 +75,7 @@
               "title": "260804SR3框架整理"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "vertical"
@@ -259,8 +258,9 @@
       "drawio:Launch draw.io editor": false
     }
   },
-  "active": "d26bda03e72b9faa",
+  "active": "5fb50cfc8fc2f7f4",
   "lastOpenFiles": [
+    "工作/S3全封闭轨道/261118全封闭轨道维护.md",
     "工作/S3全封闭轨道/261118全封闭轨道维护.md.lock",
     "Home.components",
     "日志/2026-12-15.md",
@@ -270,7 +270,6 @@
     "工作/S3全封闭轨道/261215非均匀推杆拉会评审.md",
     "日志/2026-12-16.md",
     "工作/SR3读卡器/261102SR3读卡器维护.md",
-    "工作/S3全封闭轨道/261118全封闭轨道维护.md",
     "工作/SR3读卡器/261102SR3读卡器维护.md.lock",
     "工作/SR3读卡器/260804SR3框架整理.md",
     "工作/S3吊挂控制器/261029S3维护.md",
