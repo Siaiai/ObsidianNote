@@ -476,3 +476,7 @@
 - 冲突范围（执行方回报 + 规划 23:05:56 只读复核一致）：7 个文件内容冲突（`UU`，各有 stage1/2/3），按 `<<<<<<<` 开标数计 11 处：`APP/FaultDetect.h` 1、`APP/LineControl.c` 4、`APP/Panel.c` 1、`APP/RFIDReader.c` 1、`APP/UDP_Comu.c` 2、`APP/command.h` 1、`APP/main.c` 1。其余 13 个 `APP/` 文件自动合并成功并已在 index 暂存（`M `）：`BusinessLogic.c`、`FaultDetect.c`、`HorizWareHouse.c`、`LineControl.h`、`MotionUnit.c`、`MotionUnit.h`、`Panel.h`、`RemoteUpdate.c`、`RemoteUpdate.h`、`Sensor.c`、`Sensor.h`、`UDP_Comu.h`、`main.h`；共 20 个 APP 文件在合并结果中。当前工作树处于未完成 merge 状态，不能构建、不能当普通干净树分发。
 - 红线执行：`t12-6-exec` 没有解决任何冲突，没有 abort、reset、checkout、挑选 hunk、commit 或 push，没有改规划文档；规划 AI 只读检查状态与冲突开标，没有碰代码或 index。已告知用户冲突并等决定：是按明确原则解冲突继续，还是 abort 回到 `1a3b937`。未获用户指示前不自行取 ours/theirs/union，也不强制完成合并。
 - 文档状态同步（23:06）：§0 正在做 T12-6 改为冲突停在现场等裁决、等谁置顶用户裁决、风险写实际冲突范围；§1 T12-6 meta 改 `等：用户裁决冲突（t12-6-exec 已停）` 并追加 23:05–23:06 进展；§2 行状态改 `等用户裁决冲突`。另 23:00 文档整理：T12-6 风险并入 §0 主风险行（以保持 §0 五行）、§2 落点改为模块说明，规划 lint 曾 0E/2W → 整理后 `OK: no issues`（0E/0W）。执行结果未写入任何“成功/通过”。
+
+## 2026-12-15 追加（23:11）：用户选定 T12-6「保留现场，先不定」
+- 规划向用户汇报最新 develop 盘点与 T12-6 冲突停点，并问「保留现场先不定／abort 取消／按原则解冲突继续」；用户 2026-12-15 23:11 选择「保留现场，先不定」。含义：不执行 merge --abort、不 reset、不自行取 ours/theirs，不解冲突、不提交、不编译；未完成合并现场继续原样保留，供用户查看并另行给出逐文件／逐 hunk 取舍原则。
+- 文档同步：§0 正在做／等谁、§1 T12-6 meta、§2「合并最新 develop」状态改为等用户给取舍原则、现场保留；任务仍在 §1，未 done、未取消。规划未对仓库做任何写操作。待用户给原则后再派执行按原则解冲突、全量编译并回报。
