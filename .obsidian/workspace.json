@@ -75,7 +75,8 @@
               "title": "260804SR3框架整理"
             }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "vertical"
@@ -258,11 +259,11 @@
       "drawio:Launch draw.io editor": false
     }
   },
-  "active": "5fb50cfc8fc2f7f4",
+  "active": "d26bda03e72b9faa",
   "lastOpenFiles": [
+    "Home.components",
     "工作/S3全封闭轨道/261118全封闭轨道维护.md.lock",
     "日志/2026-12-15.md",
-    "Home.components",
     "工作/S3全封闭轨道/261214进站读卡优化.md",
     "工作/S3全封闭轨道/261214进站读卡优化 1.md",
     "日志/2026-12-14.md",
