@@ -76,7 +76,7 @@
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 3
       }
     ],
     "direction": "vertical"
@@ -259,11 +259,12 @@
       "drawio:Launch draw.io editor": false
     }
   },
-  "active": "e22b654fb186ae62",
+  "active": "d26bda03e72b9faa",
   "lastOpenFiles": [
+    "工作/S3全封闭轨道/261118全封闭轨道维护.md.lock",
+    "工作/SR3读卡器/261102SR3读卡器维护.md",
     "工作/SR3读卡器/261102SR3读卡器维护.md.lock",
     "工作/SR3读卡器/260804SR3框架整理.md",
-    "工作/SR3读卡器/261102SR3读卡器维护.md",
     "Home.components",
     "工作/S3全封闭轨道/261118全封闭轨道维护.md",
     "工作/S3吊挂控制器/261029S3维护.md",
@@ -305,7 +306,6 @@
     "工作/分拣操作面板/附件/17-debug-reader.png",
     "工作/分拣操作面板/附件/16-debug-output.png",
     "工作/分拣操作面板/附件/15-debug-switch-confirm.png",
-    "工作/分拣操作面板/附件",
-    "资源/form-flow插件/form/个人笔记.cform"
+    "工作/分拣操作面板/附件"
   ]
 }
