@@ -486,3 +486,18 @@
 - **第 1／11 处已定**：用户 2026-12-15 23:20 原话「统一叫 dPowerOut」。`APP/FaultDetect.h` 出站电机故障枚举同一槽，全封闭侧原名 `dOutMtrDrv`（只读盘点 `APP/FullyEnclosed.c:161、949、967、1187、1189` 共 5 处引用），develop 侧 `APP/LineControl.c:70` 用 `dPowerOut`；决定统一采用 `dPowerOut`，不拆成两种故障。**仅记录决定，尚未授权派活或改代码。**
 - **讨论进度**：已定 1／11，待议 10／11——2 `command.h` 位域追加、3 `UDP_Comu.c` 版本号、4 `main.c` 主循环入口、5 `UDP_Comu.c` 端口广播协议、6 `Panel.c` 水平仓使能保存、7 `RFIDReader.c` 出站读卡、8 `LineControl.c` 节点映射工具、9 `LineControl.c` `mtRaise`、10 `LineControl.c` `mtHorizWarehouse`、11 `LineControl.c` `CanMotorRun` 函数头。未定项不预设 ours／theirs／union。
 - **状态/边界**：仓库仍为未提交合并现场（7 文件 11 处未解，13 文件自动合并已暂存），规划 AI 未对仓库／index 做任何写操作。规划文件经 `plan_lock` 以 lead 身份加锁修改，更新后释放；台账/规划/工作记录只由规划 AI 写。
+
+## 2026-12-15 追加（23:33）：T12-6 第 2 处定案——command.h 三个新增位全保留、全封闭位在前
+- 规划只读列出合并三阶段 `APP/command.h`：共同末端为 `AvoidPDReportFull:1`、`AvoidPDReportUnFull:1`；全封闭侧（stage2）其后加 `AvoidPDEmpty:1`（避让光电空推杆上报，1＝有帧没被上位机确认，重发状态在 `FE_station_t` 里）；develop 侧（stage3）其后加 `GetVerApply:1`（置位后 RFID 层逐路发 `10 A0 01`）、`GetVerResult:1`（置位后 UDP 层回 `fa0308`）。是两功能各自新增标志位，非同一功能二选一。
+- 规划给选项 A（三个都保留，全封闭位在前）／B（develop 两位在前）／C（只保留一边）；**用户 2026-12-15 23:33 原话「A」**。定案：接在两个共同位后顺序为 `AvoidPDEmpty:1` → `GetVerApply:1` → `GetVerResult:1`，两功能标志位都保留。
+- 文档同步：独立台账 [[261215合并develop冲突取舍]] 第2处从待讨论移至已决定并记顺序，进度已定 2／11、待定 9／11；规划 §0、§1 T12-6 meta／进展、§2、§4、本记录同步。**仅记录决定，未授权派活、未改代码／index；合并现场保持未提交。**
+
+## 2026-12-15 追加（23:34）：T12-6 第 3 处定案——版本标识保留 V3.3.05.a
+- 冲突 `APP/UDP_Comu.c` 版本常量：全封闭侧 `V3.3.05.a`，develop 侧 `V3.0.08.4`。规划给 A 保留全封闭现有号／B 用 develop 号／C 新版本号三选项，建议 A。
+- **用户 2026-12-15 23:34 选择 A：保留 `V3.3.05.a`**，原话：「A. V3.3.05.a：保留全封闭侧现有版本号，develop 带来的更新不体现在版本字符串上。」定案：合并后固件沿用 `V3.3.05.a`；不采用 `V3.0.08.4`，也不另升新号。
+- 文档同步：独立台账 [[261215合并develop冲突取舍]] 第3处从待讨论移至已决定，进度已定 3／11、待定 8／11；规划 §0／§1 meta与进展／§2／§4、本记录同步。**仅记录决定，未授权派活、未改代码／index；合并现场保持未提交。**
+
+## 2026-12-15 追加（23:37）：T12-6 第 4 处定案——main.c 主循环先 LineFunction() 再 FE_PROCESS()
+- 规划只读对照 `APP/main.c` 基线／stage2／stage3／当前合并文件并查 `FE_PROCESS` 实现：基线把 `LineFunction()` 放网络 ready 的 `else` 内（先于 `UDP_Comu()`）；全封闭侧保留 `else` 内调用，另在 `if/else` 后无条件加 `FE_PROCESS()`；develop 提交 `2515041`「修复主函数中的逻辑顺序，确保在UDP未通信也能调用LineFunction，执行can电机逻辑」把 `LineFunction()` 从 `else` 删除并移到 `if/else` 后无条件；自动合并已落实该删除，当前冲突只在外层 `FE_PROCESS()`（ours）对 `LineFunction()`（theirs）。只读 `git grep LineFunction` 显示 `FullyEnclosed.c` 不调用它，两个函数各管一摊：`FE_PROCESS()` 处理全封闭进站四口／出站／避让上报／报错等，`LineFunction()` 是原线控；只留任一都会丢对应功能。
+- 规划给选项 A 两个都无条件执行且 `LineFunction()` 在前、`FE_PROCESS()` 在后／B 顺序相反／C 只留一个（不建议）；建议 A。**用户 2026-12-15 23:37 原话「A」**。定案：`if/else` 结束后依次 `LineFunction();`、`FE_PROCESS();`，再接公共 `Panel_Comu()` 等；不恢复 `else` 内已被 develop 删除的那一次调用。
+- 文档同步：独立台账 [[261215合并develop冲突取舍]] 第4处移至已决定，进度已定 4／11、待定 7／11；规划 §0／§1 meta与进展／§2／§4、本记录同步。**仅记录决定，未授权派活、未改代码／index；合并现场保持未提交。**
