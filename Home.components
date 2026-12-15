@@ -10,7 +10,7 @@
       "showTitle": true,
       "showShadow": false,
       "createAt": "2025-12-29T08:53:31.929Z",
-      "updateAt": "2026-11-20T05:37:02.789Z",
+      "updateAt": "2026-12-15T05:42:56.220Z",
       "components": [
         {
           "componentId": "cbef14d4-9466-4ec4-a5f3-242bd680db97",
@@ -23,7 +23,7 @@
             },
             "laptop": {
               "x": 6,
-              "y": 10,
+              "y": 7,
               "w": 2,
               "h": 9
             }
@@ -42,7 +42,7 @@
               "x": 0,
               "y": 0,
               "w": 12,
-              "h": 10
+              "h": 7
             }
           }
         },
@@ -57,7 +57,7 @@
             },
             "laptop": {
               "x": 0,
-              "y": 10,
+              "y": 7,
               "w": 6,
               "h": 54
             }
@@ -74,7 +74,7 @@
             },
             "laptop": {
               "x": 6,
-              "y": 19,
+              "y": 16,
               "w": 6,
               "h": 17
             }
@@ -91,7 +91,7 @@
             },
             "laptop": {
               "x": 8,
-              "y": 10,
+              "y": 7,
               "w": 1,
               "h": 2
             }
@@ -108,7 +108,7 @@
             },
             "laptop": {
               "x": 6,
-              "y": 36,
+              "y": 33,
               "w": 6,
               "h": 28
             }
@@ -201,14 +201,15 @@
       "showTitle": true,
       "showShadow": true,
       "createAt": "2026-01-03T15:36:44.702Z",
-      "updateAt": "2026-01-03T15:57:28.493Z",
+      "updateAt": "2026-12-15T05:42:50.126Z",
       "showLunar": true,
       "hideDateInfo": true,
       "hideSeconds": false,
-      "hideProgress": false,
+      "hideProgress": true,
       "semanticTime": true,
       "backgroundImage": {
-        "url": "资源/插图/you-zi-ran-yuan-su-de-piao-liang-fang-zi.jpg"
+        "url": "资源/插图/you-zi-ran-yuan-su-de-piao-liang-fang-zi.jpg",
+        "blurDegree": 0
       }
     },
     {
