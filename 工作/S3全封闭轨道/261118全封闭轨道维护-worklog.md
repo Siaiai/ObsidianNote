@@ -586,3 +586,8 @@
 - 同源缺口：develop `MotionUnit.c:1164–1184/1214–1216` 与合并版一样，调用停止后不检查是否真正发出就清 `OpenFlag`；`StatMotorInit` 为 `void`。CAN 节点离线时同样不置停止标志、不自动补发，恢复在线后无待停；这是 develop 已有的边界，不能把全封闭修复说成上游全无责任。
 - develop 另有独立竞态（静态推断，未实机验证）：`MotionUnit.c:1178–1194` 在启动 SDO 在途时暂停，可把同节点 `RunCmd` 从 1 改 0，但 `CanMotorRun`（LineControl.c:817–825）只把当时的启动值装入 `CanComu.CanData`；在途启动成功返回 cOK 后 `:829–832` 直接清 `SingleFlag`，不复查被改写的 `RunCmd`，也没有另发停止帧，故可能启动成功而停止被丢。启动尚未发出时被改 0 则只会发停止，属正常覆盖。窗口仅限在途启动未完成期间；实车影响与驱动失联行为待验证。
 - 处置：前者在全封闭队列加固中防满队／离线漏停并保留待停重试；后者若回修应独立评估并修在 develop，不能冒充全封闭专属／自动回灌。用户当前只要求记住，均未派工。
+
+## 2026-12-16 14:43 T12-6 合并提交完成：cc4062f（未 push／未烧板，保留用户未暂存 main.c 调试行）
+- 用户 m03348 明确指示「提交」。已由 `t12-6-exec` 仅提交原已暂存 index，`git commit --no-edit` exit0，形成本地 merge commit `cc4062fd16e515fea9ec5727d371b82835a9c9d2`，分支 `全封闭轨道/v3/develop`。第一父 `badb8061372b46312679e9cd2d39173e6d13a6e1`（T12-10），第二父 `f29a14d8355a030af04e472a9e5f394ce60823de`（develop）；默认提交信息 `Merge commit 'f29a14d8355a030af04e472a9e5f394ce60823de' into 全封闭轨道/v3/develop`。相对第一父 `21 files changed, 1454 insertions(+), 332 deletions(-)`；MERGE_HEAD 已清，未 push、未烧板。
+- **提交后工作区**：仅 ` M APP/main.c` 一处用户未暂存调试改动，仍为 `Work_Parameter_Init` 的 `UDP_CMD_R.Data[64 - offset] = 1;`（用户并发所加，不在 cc4062f，也未丢弃／覆盖）；其余干净，已暂存项0。执行未再修改任何源码。规划只更新文档。
+- **T12-6 状态**：合并冲突取舍＋编译集成本身 done（本地 commit，非发布）；不是 T12-7／T12-8／T12-9 完成，也没有上板验证。T12-7 广播本机执行、T12-8 纯 RAM 算法、T12-9 BootParamBuff 等仍待授权；LiftArm 暂停停止风险仍未修并继续留记。规划 lint／释锁随后复核。
