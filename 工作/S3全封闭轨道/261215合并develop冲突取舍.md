@@ -7,8 +7,8 @@
 ## 进度
 
 - 共 **7 个文件、11 处**内容冲突（另有 13 个文件自动合并已暂存）。
-- **已定 8／11**；**待定 3／11**（第 9–11 处）。
-- 用户 2026-12-15 23:20 定第 1 处、23:33 定第 2 处、23:34 定第 3 处、23:37 定第 4 处；2026-12-16 08:35 确认第 5 处选 A；2026-12-16 09:25 确认第 6 处：算法改为纯 RAM 站参数，恢复水平仓 `WH_En` 与 Flash 的独立口径；2026-12-16 09:46 确认第 7 处选 C：出站读卡按站型分路保留两边的有效逻辑；2026-12-16 09:57 确认第 8 处选 A：节点映射辅助函数整段按 `develop`，全封闭不另写一套；后续逐项讨论、逐项记在这里。
+- **已定 11／11**；**待定 0／11**；11 处取舍口径全部齐备，尚未授权执行，合并现场保持不动。
+- 用户 2026-12-15 23:20 定第 1 处、23:33 定第 2 处、23:34 定第 3 处、23:37 定第 4 处；2026-12-16 08:35 确认第 5 处选 A；2026-12-16 09:25 确认第 6 处：算法改为纯 RAM 站参数，恢复水平仓 `WH_En` 与 Flash 的独立口径；2026-12-16 09:46 确认第 7 处选 C：出站读卡按站型分路保留两边的有效逻辑；2026-12-16 09:57 确认第 8 处选 A：节点映射辅助函数整段按 `develop`，全封闭不另写一套；2026-12-16 10:09 确认第 9 处：业务规则按 `develop`，提升电机发送统一走全封闭队列并保留回调，不引入 `StatMotor` 轮询引擎；2026-12-16 10:11 确认第 10 处：水平仓节点选路、默认节点、在线检查与离线提示按 `develop`，CAN 发送统一走全封闭队列并保留回调；2026-12-16 10:17 确认第 11 处：保留全封闭队列全部实现，只引入 `develop` 的 `sUpdate` 提前返回升级门禁。
 
 ## 已决定
 
@@ -95,11 +95,42 @@
 - **调用衔接**：自动合并已保留 `APP/FaultDetect.c` 用这些函数上报其它电机错误／离线，并按 `NodeIdToMotorType(i) == mtRaise` 更新 `StatParam[...].RaiseFaultFlag[NodeIdToMotorNo(i)]`；`LineControl.c` 自身 CAN 结果异常上报也使用 `NodeIdToStatNo`／`NodeIdToMsgType`。采用这 5 个函数后这些调用保留，不再为绕开映射去改回旧上报或删除调用。
 - 执行状态：**仅记录决定，尚未派活／尚未修改代码或 index**；合并现场保持不动。
 
+### 9. `APP/LineControl.c` — `mtRaise` 提升电机启动
+
+- **用户决定（2026-12-16 10:09）**：「可以，按照第一条。」即采纳规划建议：**业务规则按 `develop`，发送统一走全封闭队列，保留 `Callback`。**
+- **选节点规则采用 `develop`**：
+  - `StatParam[StatNo].LiftMode == LiftChain`：读取 `RaiseMotor[StatNo][MotorNo].PinDisp`；落在 `[mtRaise, mtRaise + RAISE_MOTOR_NUM * sNUM)` 内则把该值作为 CAN 节点，超出该范围仍走 `RaiseMotor[StatNo][MotorNo].MOTOR_IO(s)`。
+  - `StatParam[StatNo].LiftMode == LiftStd`：读取 `LiftArm[StatNo][MotorNo].PinDisp`；同样范围检查，命中则作为 CAN 节点，否则走 `LiftArm[StatNo][MotorNo].MOTOR_IO(s)`。
+  - 其它 `LiftMode` 保持 `develop` 的 `if／else if` 行为，不进入上述两路。全封闭不再以 `RaiseMotor[][].PinID == 0` 加算术公式决定提升电机走 CAN 还是本地 IO。
+- **在线检查与提示采用 `develop`**：命中有效 CAN 节点后检查 `NodeOnlineStat[nodeId]`；离线时只有启动命令 `s == 1` 调用一次 `PanelFaultTips("提升电机节点不在线:", nodeId, StatNo)`，不发送、不入队；`s == 0` 离线不提示也不发送。在线时保持原来的 `LineControl.CanTimeOut = SDO_OTTP` 和启动／停止值，但**不写** `StatMotor.SingleFlag`、`StatMotor.RunCmd`、`StatMotor.AllFlag`。
+- **执行唯一走全封闭队列**：调用 `MotorCmdPush(mtRaise, StatNo, nodeId, s, Callback)`；节点编号用上面选出的真实 `nodeId`，`Callback` 原样保留。队列继续负责发送、重试、`R_SUCCESS`／`R_TIMEOUT`／发送失败／处理时发现离线等回调；本地 `MOTOR_IO` 分支保持原调用。`CanMotorRun()` 保留全封闭队列引擎，不引入 `develop` 的 `StatMotor` 轮询引擎（升级保护的取舍归第 11 处另议）。
+- **收掉重复入口**：无回调的 `StatMotorInit()` 改为薄封装，转调 `StatMotorInitCallback(..., NULL)`；合并进来的两种调用形式必须共用这一条提升电机路由与队列路径，不能一个走新规则、一个继续走旧的 `PinID` 实现。该收口覆盖 `mtRaise`；`mtHorizWarehouse` 的规则仍待第 10 处决定。
+- **边界**：本次只定 `mtRaise`。`mtPowerOut`、水平仓分支、`CanMotorRun()` 升级保护和整个队列引擎的去留均不在第 9 处扩大决定。执行尚未授权，源码、index、编译状态均未改变。
+
+### 10. `APP/LineControl.c` — `mtHorizWarehouse` 水平仓电机启动
+
+- **用户决定（2026-12-16 10:11）**：「可以啊。」确认采纳建议：**节点选路与在线规则完全采用 `develop`，CAN 发送统一走全封闭队列并保留 `Callback`。**
+- **节点优先级采用 `develop`**：
+  - `StorageMotorCtr[StatNo].PinDisp` 落在 `[mtHorizWarehouse, mtHorizWarehouse + WH_MOTOR_NODE_NUM)`（即 111～114）时优先取该 `PinDisp` 作为 CAN 节点。
+  - 否则若 `StorageMotorCtr[StatNo].PinID == 0`，默认 CAN 节点为 `StatNo + mtHorizWarehouse`（111 + 站号）。
+  - 否则（配置了输出口且没有有效 `PinDisp`）`nodeId = 0`，调用 `StorageMotorCtr[StatNo].OUT_IO(s)`，走本地 DC 输出。
+  - 全封闭旧版只看 `PinID == 0` 决定 CAN／IO 的规则不再保留；绑定范围和默认节点使用第 8 处已统一的 `WH_MOTOR_NODE_NUM = 4`、水平仓节点 111～114。
+- **在线检查与提示采用 `develop`**：`nodeId != 0` 时检查 `NodeOnlineStat[nodeId]`；离线时仅启动命令 `s == 1` 提示一次 `PanelFaultTips("水平仓电机节点不在线:", nodeId, StatNo)`，不发送、不入队；`s == 0` 离线不提示也不发送。在线时保持 `LineControl.CanTimeOut = SDO_OTTP`，但**不写** `StatMotor.SingleFlag`、`StatMotor.RunCmd`、`StatMotor.AllFlag`。
+- **执行唯一走全封闭队列**：CAN 路径在线时调用 `MotorCmdPush(mtHorizWarehouse, StatNo, nodeId, s, Callback)`，使用选出的真实 `nodeId` 并原样保留 `Callback`；重试、发送成功／失败／超时及处理时离线的回调继续由全封闭队列负责。`nodeId == 0` 的本地输出分支保留 `StorageMotorCtr[StatNo].OUT_IO(s)`。不引入 `develop` 的轮询引擎。
+- **入口已统一**：沿用第 9 处的收口，无回调的 `StatMotorInit()` 转调 `StatMotorInitCallback(..., NULL)`；本处只改共同实现，普通调用、带回调调用以及面板下发的水平仓启动／停止均走同一规则，不保留旧的第二份 `PinID` 分支。
+- **边界**：本次只定 `mtHorizWarehouse`。`mtPowerOut` 的原有队列及回调路径不在本次改动范围；`CanMotorRun()` 升级保护归第 11 处另议。仅记录决定，尚未派活、未改源码或 index、未编译，合并现场保持不动。
+
+### 11. `APP/LineControl.c` — `CanMotorRun()` 升级期间保护
+
+- **用户决定（2026-12-16 10:17）**：「可以。」确认采纳建议：**保留全封闭环形命令队列、重试和 `Callback` 的全部实现，只在函数入口加入 `develop` 的 `sUpdate` 升级门禁。**
+- **原因**：按已定第 4 处，最终主循环同时调用 `LineFunction()`、`FE_PROCESS()`；`LineFunction()` 入口每次调用 `CanMotorRun()`。`sUpdate` 期间 `RemoteUpdate()` 独占 `CanComu`／`CO->SDOclient` 推送固件，而全封闭队列在 `CanMotorRun()` 内直接调用 `CAN_Write_SDO()`，不经过已带保护的 `CAN_Comu()`；不加门禁会抢占升级块传输。只取 `develop` 的队列函数或轮询引擎会丢失全封闭 `Callback`，不可取。
+- **实现口径**：保留原有 `M_SubID`、`M_DicNo`、`Ret` 等局部声明；在声明后、第 1 步取命令／`MotorCmdPop()` 之前判断 `if (UpdStat->WorkState == sUpdate) return;`。其余队列体、`CAN_Write_SDO()`、`RESEND_CNT` 重试和回调保持不变；不搬入 `develop` 轮询引擎专用的 `i`、`flag` 或 `StatMotor` 标志逻辑。`UpdStat` 为已存在的公共状态。
+- **门禁语义**：`sUpdate` 期间不取新命令、不发送、不增加重试次数、不回调成功／失败／超时；未取出的命令留在队列，已取出的保持 `isProcessingCmd`，升级结束、WorkState 离开 `sUpdate` 后继续处理。启动和停止命令都延后，既不清队列也不丢命令；升级前已取出的停止命令也不会在升级期间发送。本次不新增停止旁路、强制清队或中途失败回调；若另要停止指令绕过 SDO 独占，应另立安全设计，不进本次合并。
+- **边界**：只加 `sUpdate` 门禁，不改升级引擎或 `RemoteUpdate()`，不扩展为其它工作状态的处理。仅记录决定，尚未派活、未改源码或 index、未编译；11 处均已定，执行仍须用户另行明确授权。
+
 ## 待讨论
 
-9. **`APP/LineControl.c` — `mtRaise` 提升电机启动**：全封闭侧原有 `PinID==0` 的 CAN 映射；develop 侧按 `LiftMode` 分提升链／提升箱，并做节点在线检查与离线提示。待定。
-10. **`APP/LineControl.c` — `mtHorizWarehouse` 水平仓电机启动**：全封闭侧 `PinID==0` 就用默认 CAN 节点；develop 侧支持 `PinDisp` 绑定节点、范围检查、在线检查和离线提示。待定。
-11. **`APP/LineControl.c` — `CanMotorRun()` 函数头**：全封闭侧重写命令队列及局部声明；develop 侧增加升级期间独占 SDO、`sUpdate` 时提前返回的保护。待定（升级保护是否保留及如何与全封闭队列逻辑合并）。
+（无。11 处取舍均已决定；等用户另行授权执行。）
 
 ## 更新规则
 
