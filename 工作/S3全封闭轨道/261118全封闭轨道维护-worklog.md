@@ -594,3 +594,9 @@
 
 ## 2026-12-16 14:47 派工 T12-7 全封闭端口广播（执行方 t12-7-exec）
 - 用户 m03373「T12-7 全封闭广播未做，把这个派任务做了」授权开发。规划自 T12-6 本地合并提交 `cc4062f` 派 `t12-7-exec`：只修改预期 `APP/FullyEnclosed.c` 的 `FE_BROADCAST_CMD` 分支，保留 `Count=5` 与远端队列，补发起板本机执行、类型长度门槛（推导 `RecvCMD.Len>=18 && Databuf[RecvCMD.Len-11]==1`，待台架实测）、类型1全部本机面／2与3及旧帧仅发起面、调用前暂存并恢复 `RecvCMD` 应答字段、`FE_BROADCAST_CMD=0x0001` 纳入禁播防递归。不改面板／通用三项／标准工作树；不 push／不烧板；不触碰用户未暂存 `APP/main.c` 调试行。已授权全量 Rebuild `DGController_3` 后独立本地 commit（仅自有源码），台架≥2台验收待用户安排。当前状态进行中，未回报。规范 [[261216全封闭端口广播参数类型]] 与规划已同步。
+
+## 2026-12-16 14:56 T12-7 源码与编译完成：独立提交 5e14f7b，台架待验
+- `t12-7-exec` 回报唯一父 `cc4062f`，commit `5e14f7b2cd068572a0f4b82eb49eeca71cd1a6af`，`feat(全封闭):补充端口广播本机执行与参数类型`，2 文件 `APP/FullyEnclosed.c` +22／−1、`APP/Panel.c` +4。规划已 git show 复核 diff 与提交后状态：仅 ` M APP/main.c` 用户调试行留存、未暂存/未入提交，未 push／未烧板。
+- 实现：FECannotBroadID={0,FE_BROADCAST_CMD}；全封闭 case 保留入队并补本机执行、类型门槛 `RecvCMD.Len>=18 && Databuf[RecvCMD.Len-11]==1`、类型1全部本机面/类型2、3和旧帧仅发起面、调用前保存后恢复 ObjID+Databuf[0..2]。静态还发现 UDP Func0x02/ObjID0x0001 经 Broadcast_WriteData 可将残留字段当外层重入；lead 授权在原预估范围外仅加 `Panel.c func==0x02` 分支入口 `if(id==FE_BROADCAST_CMD)return;`，不动 func0x01/其他路径，补全防递归。正常受理/拒绝语义见规范§8。
+- 编译证据：最终源码全量 Rebuild `DGController_3`（ArmCC V5.06u7）exit0，0E/0W，`Code=252200 RO-data=24736 RW-data=11120 ZI-data=198448`，日志 `MDK\build_t127_final.log` 2026-12-16 14:55（~36s，非旧日志）。注意构建时工作树含用户未暂存 main.c 调试行，该行参与编译但不在 5e14f7b。
+- **状态**：T12-7 实现已提交，硬件验收未做（真实帧 Len 门槛、≥2台已更新控制器＋新面板、六项×类型1/2/3、旧帧含旧末字节1、通用三项回归、防递归和 ACK 恢复）；任务保持未完成。仅记录候选不派工：FE_BROADCAST_CMD 旧 Len<=20 下限不足可能越界（Len20=>Broadcast.Len6>Data[5], Len<14下溢）；标准 Func0x01 远端既有重入未改。规范已加§8，规划 lint／释锁见后。
