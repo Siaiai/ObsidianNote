@@ -591,3 +591,6 @@
 - 用户 m03348 明确指示「提交」。已由 `t12-6-exec` 仅提交原已暂存 index，`git commit --no-edit` exit0，形成本地 merge commit `cc4062fd16e515fea9ec5727d371b82835a9c9d2`，分支 `全封闭轨道/v3/develop`。第一父 `badb8061372b46312679e9cd2d39173e6d13a6e1`（T12-10），第二父 `f29a14d8355a030af04e472a9e5f394ce60823de`（develop）；默认提交信息 `Merge commit 'f29a14d8355a030af04e472a9e5f394ce60823de' into 全封闭轨道/v3/develop`。相对第一父 `21 files changed, 1454 insertions(+), 332 deletions(-)`；MERGE_HEAD 已清，未 push、未烧板。
 - **提交后工作区**：仅 ` M APP/main.c` 一处用户未暂存调试改动，仍为 `Work_Parameter_Init` 的 `UDP_CMD_R.Data[64 - offset] = 1;`（用户并发所加，不在 cc4062f，也未丢弃／覆盖）；其余干净，已暂存项0。执行未再修改任何源码。规划只更新文档。
 - **T12-6 状态**：合并冲突取舍＋编译集成本身 done（本地 commit，非发布）；不是 T12-7／T12-8／T12-9 完成，也没有上板验证。T12-7 广播本机执行、T12-8 纯 RAM 算法、T12-9 BootParamBuff 等仍待授权；LiftArm 暂停停止风险仍未修并继续留记。规划 lint／释锁随后复核。
+
+## 2026-12-16 14:47 派工 T12-7 全封闭端口广播（执行方 t12-7-exec）
+- 用户 m03373「T12-7 全封闭广播未做，把这个派任务做了」授权开发。规划自 T12-6 本地合并提交 `cc4062f` 派 `t12-7-exec`：只修改预期 `APP/FullyEnclosed.c` 的 `FE_BROADCAST_CMD` 分支，保留 `Count=5` 与远端队列，补发起板本机执行、类型长度门槛（推导 `RecvCMD.Len>=18 && Databuf[RecvCMD.Len-11]==1`，待台架实测）、类型1全部本机面／2与3及旧帧仅发起面、调用前暂存并恢复 `RecvCMD` 应答字段、`FE_BROADCAST_CMD=0x0001` 纳入禁播防递归。不改面板／通用三项／标准工作树；不 push／不烧板；不触碰用户未暂存 `APP/main.c` 调试行。已授权全量 Rebuild `DGController_3` 后独立本地 commit（仅自有源码），台架≥2台验收待用户安排。当前状态进行中，未回报。规范 [[261216全封闭端口广播参数类型]] 与规划已同步。
