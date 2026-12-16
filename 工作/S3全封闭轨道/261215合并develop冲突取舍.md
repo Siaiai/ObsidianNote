@@ -7,8 +7,8 @@
 ## 进度
 
 - 共 **7 个文件、11 处**内容冲突（另有 13 个文件自动合并已暂存）。
-- **已定 7／11**；**待定 4／11**（第 8–11 处）。
-- 用户 2026-12-15 23:20 定第 1 处、23:33 定第 2 处、23:34 定第 3 处、23:37 定第 4 处；2026-12-16 08:35 确认第 5 处选 A；2026-12-16 09:25 确认第 6 处：算法改为纯 RAM 站参数，恢复水平仓 `WH_En` 与 Flash 的独立口径；2026-12-16 09:46 确认第 7 处选 C：出站读卡按站型分路保留两边的有效逻辑；后续逐项讨论、逐项记在这里。
+- **已定 8／11**；**待定 3／11**（第 9–11 处）。
+- 用户 2026-12-15 23:20 定第 1 处、23:33 定第 2 处、23:34 定第 3 处、23:37 定第 4 处；2026-12-16 08:35 确认第 5 处选 A；2026-12-16 09:25 确认第 6 处：算法改为纯 RAM 站参数，恢复水平仓 `WH_En` 与 Flash 的独立口径；2026-12-16 09:46 确认第 7 处选 C：出站读卡按站型分路保留两边的有效逻辑；2026-12-16 09:57 确认第 8 处选 A：节点映射辅助函数整段按 `develop`，全封闭不另写一套；后续逐项讨论、逐项记在这里。
 
 ## 已决定
 
@@ -86,9 +86,17 @@
 - **与 T12-8 衔接**：合并阶段暂用现有站型判断区分全封闭算法（`exFunction_En == wmFullyEnclosed`）。T12-8 做纯 RAM 算法迁移时，必须把这里新加的分支一并改成读新算法字段，不能残留旧 `exFunction_En`；`FullyEnclosed.h` 的仅检测宏也随 T12-8 迁移。T12-8 规范已补记此联动。
 - 执行状态：**仅记录决定，尚未派活／尚未修改代码或 index**；合并现场保持不动。
 
+### 8. `APP/LineControl.c` — 节点映射辅助函数
+
+- **用户决定（2026-12-16 09:57）**：「这部分按照develop，全封闭不另写一套。」选 **A——整段采用 `develop` 的节点映射辅助函数，全封闭不另写平行实现。**
+- **采用范围**：`APP/LineControl.c` 顶部冲突整段取 `develop@f29a14d` 新增的 5 个函数：`NodeIdToMotorType`、`NodeIdToFaultType`、`NodeIdToStatNo`、`NodeIdToMotorNo`、`NodeIdToMsgType`。全封闭侧不保留空实现、不新增同名兼容函数，也不在调用处再写一套全封闭专用映射。
+- **节点口径随 `develop` 统一**：提升电机每站 2 个，`RAISE_MOTOR_NUM = 2`，默认节点为站 0 的 101、102 与站 1 的 103、104；水平仓 CAN 节点 111～114；动力出站节点 121、122。`NodeIdToStatNo`／`NodeIdToMotorNo` 优先按面板实际绑定的 `PinDisp` 反查站号／站内电机序号，未绑定时按上述 `develop` 区间推导。`RAISE_MOTOR_NUM` 与 `WH_MOTOR_NODE_NUM` 等宏、头文件声明均沿用已合并的 `develop` 口径，不再保留全封闭原单提升节点的默认兼容分支。
+- **映射用途**：提升节点归 `mtRaise`／`dLiftBoxMtrDrv`／`Msg_RaiseMotorTimeOut`；水平仓库节点归 `mtHorizWarehouse`／`dBinMtrDrv`／`Msg_HorizMotorTimeOut`；动力出站节点归 `mtPowerOut`／`dPowerOut`／`Msg_PowerOutTimeOut`。动力出站故障名与第 1 处统一 `dPowerOut` 一致。第 8 处只确定这套公共映射，不代替后续第 9、10 处对提升电机、水平仓电机启动路径的取舍。
+- **调用衔接**：自动合并已保留 `APP/FaultDetect.c` 用这些函数上报其它电机错误／离线，并按 `NodeIdToMotorType(i) == mtRaise` 更新 `StatParam[...].RaiseFaultFlag[NodeIdToMotorNo(i)]`；`LineControl.c` 自身 CAN 结果异常上报也使用 `NodeIdToStatNo`／`NodeIdToMsgType`。采用这 5 个函数后这些调用保留，不再为绕开映射去改回旧上报或删除调用。
+- 执行状态：**仅记录决定，尚未派活／尚未修改代码或 index**；合并现场保持不动。
+
 ## 待讨论
 
-8. **`APP/LineControl.c` — 节点映射辅助函数**：develop 侧新增 `NodeIdToMotorType` 等一组映射函数；全封闭侧该位置为空。待定是否引入并如何接入。
 9. **`APP/LineControl.c` — `mtRaise` 提升电机启动**：全封闭侧原有 `PinID==0` 的 CAN 映射；develop 侧按 `LiftMode` 分提升链／提升箱，并做节点在线检查与离线提示。待定。
 10. **`APP/LineControl.c` — `mtHorizWarehouse` 水平仓电机启动**：全封闭侧 `PinID==0` 就用默认 CAN 节点；develop 侧支持 `PinDisp` 绑定节点、范围检查、在线检查和离线提示。待定。
 11. **`APP/LineControl.c` — `CanMotorRun()` 函数头**：全封闭侧重写命令队列及局部声明；develop 侧增加升级期间独占 SDO、`sUpdate` 时提前返回的保护。待定（升级保护是否保留及如何与全封闭队列逻辑合并）。
