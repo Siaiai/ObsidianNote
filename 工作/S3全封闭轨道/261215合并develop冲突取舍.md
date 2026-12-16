@@ -7,8 +7,8 @@
 ## 进度
 
 - 共 **7 个文件、11 处**内容冲突（另有 13 个文件自动合并已暂存）。
-- **已定 6／11**；**待定 5／11**（第 7–11 处）。
-- 用户 2026-12-15 23:20 定第 1 处、23:33 定第 2 处、23:34 定第 3 处、23:37 定第 4 处；2026-12-16 08:35 确认第 5 处选 A；2026-12-16 09:25 确认第 6 处：算法改为纯 RAM 站参数，恢复水平仓 `WH_En` 与 Flash 的独立口径；后续逐项讨论、逐项记在这里。
+- **已定 7／11**；**待定 4／11**（第 8–11 处）。
+- 用户 2026-12-15 23:20 定第 1 处、23:33 定第 2 处、23:34 定第 3 处、23:37 定第 4 处；2026-12-16 08:35 确认第 5 处选 A；2026-12-16 09:25 确认第 6 处：算法改为纯 RAM 站参数，恢复水平仓 `WH_En` 与 Flash 的独立口径；2026-12-16 09:46 确认第 7 处选 C：出站读卡按站型分路保留两边的有效逻辑；后续逐项讨论、逐项记在这里。
 
 ## 已决定
 
@@ -69,9 +69,25 @@
 - **实施次序**：这次合并解第 6 处时先采用 `develop` 的 `WH_En` 写入口径，并按合并编译所需补回 `WH_En` 字段／恢复逻辑；合并提交只做机械整合，不在其中混入大范围行为重构。T12-6 干净完成后再作为独立任务 **T12-8** 做纯 RAM 算法与全仓迁移、回归、单独提交。T12-8 完成前，第 6 处只能算「口径已定、解耦未完成」。
 - 执行状态：**仅记录决定，尚未派发 T12-8／尚未修改代码**；T12-6 仍有第 7–11 处待定，合并现场保持不动。
 
+### 7. `APP/RFIDReader.c` — 出站读卡识别与申请时机
+
+- **用户决定（2026-12-16 09:46）：选 C——全封闭保留原逻辑，非全封闭站采用 `develop` 防晃后申请。**
+- **冲突性质**：双方不是同一功能的新旧写法。全封闭侧 `49c0cfe` 为读卡模式下的下放读卡器加了仅检测保护、立即申请和重发；develop 侧 `278ab52` 等修的是标准出站读卡在防晃期间提前申请、被无卡沿清掉应答后重复申请的问题。两套防晃实现不同，不能整段取一边。
+- **分路边界**：保留全封闭侧自动合入的外层 `if (!out_detect_only)`，以及外层读卡解析和后续公共更新；只在冲突块内部按站型算法分流。`FE_OUT_READER_DETECT_ONLY` 为真时仍只检测，任何一边的申请逻辑都不执行。
+- **全封闭算法（含已配置读卡器的全封闭站）：保留全封闭 HEAD 原逻辑。**
+  - 新卡到来且 `BridgeOutReady == 0` 时，按原逻辑清 `BridgeOutAck`／`BridgeOutReady`、更新 `ID_Last`、清出站计时和防晃计时；仅 `OutReaderMode == 1` 时立即置 `OutRDResend = OUT_RD_SEND_CNT`，已登录且尚未挂起时置 `out_RFID_apply = 1`／`Command_Num++`，未登录仍走原 `Msg_NoLogin` 提示。
+  - `OutRDResend` 用完、`OutReaderMode == 1` 且 `BridgeOutAck == 0` 时，按原逻辑再次置重发计数并申请；不增加 develop 的 `out_RFID_stable`／`BridgeOutReady` 门控。
+  - 全封闭自己的 `FE_OutStation()` 防晃、等待 `BridgeOutAck`、开阀及结束清应答流程原样保留，不把标准防晃逻辑套到全封闭状态机上。
+- **非全封闭站（标准站、标准算法下的水平仓站）：采用 `develop@f29a14d` 的防晃后申请逻辑。**
+  - 新卡到来且 `BridgeOutReady == 0` 时照常清公共出站计时和应答；仅 `OutReaderMode == 1` 时清 `OutValve[j].AS_First = 0`（新卡重新防晃）、`OutRDResend = 0`、`out_RFID_stable = 0`，此时不立即申请。
+  - 只有标准出站防晃结束、`out_RFID_stable == 1`，且 `OutRDResend == 0`、`OutReaderMode == 1`、`BridgeOutAck == 0`、`BridgeOutReady == 0` 时，才置重发计数并申请；首次／重发登录分支仍保持原逻辑。
+  - 保留已自动合入的 `main.h` 中 `out_RFID_stable` 字段及 `APP/BusinessLogic.c` 非全封闭分支里的防晃置稳定、`BridgeOutAck`／`BridgeOutReady` 处理。该字段只服务标准出站防晃，不是算法字段。
+- **不能整文件取 ours／theirs**：`develop` 在同文件自动合入的版本查询等非冲突更新必须保留；`develop` 的 `else if (out_RFID_stable == 1 ...)` 不可直接用于全封闭，因为全封闭被标准 `Func_OutStation()` 排除，`out_RFID_stable` 没有置 1 的路径，申请不会发出，而全封闭读卡出站还会等待应答。
+- **与 T12-8 衔接**：合并阶段暂用现有站型判断区分全封闭算法（`exFunction_En == wmFullyEnclosed`）。T12-8 做纯 RAM 算法迁移时，必须把这里新加的分支一并改成读新算法字段，不能残留旧 `exFunction_En`；`FullyEnclosed.h` 的仅检测宏也随 T12-8 迁移。T12-8 规范已补记此联动。
+- 执行状态：**仅记录决定，尚未派活／尚未修改代码或 index**；合并现场保持不动。
+
 ## 待讨论
 
-7. **`APP/RFIDReader.c` — 出站读卡识别**：全封闭侧走 `BridgeOutReady` 门控、申请重发；develop 侧走防晃稳定后再申请新卡出站。待定状态机取舍或融合。
 8. **`APP/LineControl.c` — 节点映射辅助函数**：develop 侧新增 `NodeIdToMotorType` 等一组映射函数；全封闭侧该位置为空。待定是否引入并如何接入。
 9. **`APP/LineControl.c` — `mtRaise` 提升电机启动**：全封闭侧原有 `PinID==0` 的 CAN 映射；develop 侧按 `LiftMode` 分提升链／提升箱，并做节点在线检查与离线提示。待定。
 10. **`APP/LineControl.c` — `mtHorizWarehouse` 水平仓电机启动**：全封闭侧 `PinID==0` 就用默认 CAN 节点；develop 侧支持 `PinDisp` 绑定节点、范围检查、在线检查和离线提示。待定。
