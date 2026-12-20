@@ -56,7 +56,7 @@
 
 **目标**：300ms 发 `10 FF 75`，统计卡号/Fail，每分钟输出，Ctrl+C 输出最终统计，日志落 `hangertest`。
 
-- 文件：`D:\Reader\hangertest\test_store_query.py`；默认 `COM14` @ `19200-8-N-1`。
+- 文件：`..\Reader\hangertest\test_store_query.py`；默认 `COM14` @ `19200-8-N-1`。
 - 查询 `10 FF 75`；解析 `10 FF 05`、`10 FF 06`、`10 FF 04 "Fail"`；按 `0x10` 重同步。
 - 统计查询数、响应数、卡号帧、Fail、超时、唯一卡号、每卡次数、新卡事件、读卡率。
 - 自测：`--selftest` 喂合成帧；`py_compile` 通过；用户 COM14 真机实测通过。

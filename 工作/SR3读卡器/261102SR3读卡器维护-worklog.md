@@ -32,9 +32,9 @@
 
 > 改固件 / 协议 / 升级前先看这一节；细节以框架说明和代码为准（框架说明已于 2026-12-14 同步到 RD0313）。
 
-- **固件**：`D:\Reader\SR3`，HC32F002C4PZ（Cortex-M0+），Keil target `SR3`（ARMCLANG V6.24）；IROM `0x1C00`/`0x2A00`，IRAM `0x800`；版本 `RD0313`。
+- **固件**：`..\Reader\SR3`，HC32F002C4PZ（Cortex-M0+），Keil target `SR3`（ARMCLANG V6.24）；IROM `0x1C00`/`0x2A00`，IRAM `0x800`；版本 `RD0313`。
 - **构建**：Keil → `00_Project/Keil/Objects/SR3.axf/.hex/.bin` → `07_Script/copy_output.cmd` → `05_Output`。2026-11-23：0 error / 0 warning，`Code=8684 RO=388 RW=260 ZI=1644`；`SR3.bin` 9336B（37 包），2026-12-02 复制的 `SR3_RD0313_*.bin` 已在 `05_Output`。
-- **上位机**：源码 `D:\Reader\ReaderUpdater`（VS + Qt 6），发布 `ReaderUpdaterV2.0`（无源码，exe 2026-08-17，已证为工作区构建）；CRC `^0xFFFF` 已由 `6147f4d` 修复（HEAD `3619bcb` 曾少异或）；`ReaderUpdater.cpp` 指令表 14 条仍未提交。
+- **上位机**：源码 `..\Reader\ReaderUpdater`（VS + Qt 6），发布 `ReaderUpdaterV2.0`（无源码，exe 2026-08-17，已证为工作区构建）；CRC `^0xFFFF` 已由 `6147f4d` 修复（HEAD `3619bcb` 曾少异或）；`ReaderUpdater.cpp` 指令表 14 条仍未提交。
 - **测试**：无自动化单测 / CI；真机串口脚本 `04_Doc/test_protocol.py`、`06_TEST/read_card_interval.py`、`06_TEST/circle_card_check.py`。
 - **串口**：LPUART1 19200-8-N-1（桌面 9600）；帧头 `0x10`，`TYPE + CMD + DATA`，长度由 `s_rx_table` 约定；帧间隔 5ms。
 - **指令**：接收 14 条（`FF 7A/75/9A/95`、`A0 01/02/03/04/05/07/08/09/0B/0C`），应答 TYPE `0xA1`；卡号 `FF 05/06`；Fail `FF 04 "Fail"`。

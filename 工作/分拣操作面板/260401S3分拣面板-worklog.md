@@ -16,7 +16,7 @@
 - 2026-11-23 **T7-1｜JSON 拉取无进展自动关（R5←C9）**：`home_page.c` 进度状态机加 `HP_JSON_STALL_MS=10000U`、got/时间戳；弹窗显示后 got 连续 10s 不变且在线、未 ready、非 FAILED，则关弹窗并 toast「更新超时，稍后自动重试」，本轮不再弹；ready/失败/离线/total==0 复位。结果：通过｜证据：`panel_ui_json_progress` Passed、Keil 全量重建 0 Error；当时 GUI 76 项 72 绿，4 红为 reverse_mode 既有偏差。
 - 2026-11-23 **T7-2｜编辑态吞调试键（R6←C10）**：`module_page.c` 新增 `any_editing()`，`on_page_debug` 在任一行编辑时返回 1，不切页、不弹窗、不丢输入；退出编辑恢复。结果：通过｜证据：`panel_ui_debug_toggle` Passed；临时去 guard 时 3 条断言失败；Keil 全量重建 0 Error。
 - 2026-11-24（归档补录） **T4-1｜推送 GUI 27 个提交**：`origin/main` 由 `c9777a9` 前进到 `0f54241`。结果：通过｜证据：当时 `git branch -r --contains 0f54241` 见 `origin/main`。
-- 2026-11-24（归档补录） **T4-2｜补全 submodule 声明**：面板补 `.gitmodules`（GUI/ZenButton），`my_protocol` 由裸目录转 submodule 并 `absorbgitdirs`；控制器补 `.gitmodules`；删除重复克隆 `D:\Projects\my_protocol`。结果：通过｜证据：`git submodule status` 3 条无 fatal、`submodule update --init` exit 0。
+- 2026-11-24（归档补录） **T4-2｜补全 submodule 声明**：面板补 `.gitmodules`（GUI/ZenButton），`my_protocol` 由裸目录转 submodule 并 `absorbgitdirs`；控制器补 `.gitmodules`；删除重复克隆的 `my_protocol` 工作副本。结果：通过｜证据：`git submodule status` 3 条无 fatal、`submodule update --init` exit 0。
 - 2026-11-24（归档补录） **T4-4｜干净克隆验证与构建文档**：补 `git clone --recursive` 说明。结果：通过｜证据：临时目录递归克隆后三套测试 73/73＋1/1＋3/3、submodule 按 pin 检出，临时目录已清理（该次为早期 73 项基线）。
 - 2026-11-24 **T4-5｜三个子库打 `v1.0.0` tag（R4←C13）**：GUI `3b95b18` / ZenButton `b6129bb` / my_protocol `8fa3cbf` 各打 annotated tag `v1.0.0` 并推 origin。结果：通过｜证据：`git ls-remote --tags origin` 三库均返回 `v1.0.0` 与对应提交、`describe --exact-match HEAD` = `v1.0.0`，工作树零改动。
 - 2026-11-24（归档补录） **T4-3｜补验控制器构建**：控制器 `.gitmodules` 与 gitlink 已提交（`6f4da0e`，160000 @ `8fa3cbf`）。结果：通过｜证据：`unify_builder --rebuild` 0 error，两端 `my_protocol` HEAD 同为 `8fa3cbf`。
@@ -29,11 +29,12 @@
 - 2026-11-23 **T8-1｜对齐 GUI 行高亮断言**：`row_highlighted()` 改用 `UI_CompContentRect` 基准采样 `content.x+1` / 行底上方 1px；整行反白与名称区反白都命中，名称区反白不误采 value 区；补空矩形保护。结果：通过｜证据：本地 GUI ctest 76/76 全绿（`ui_core` 42＋`panel_ui` 34）、无其它右端采样；面板 `4be6ecb`＋GUI `3b95b18` 已推 origin，推送后的干净克隆复验当时未做。
 - 2026-12-16 **归档整理｜旧规划迁移为 splan v2.5.1**：保留 frontmatter，把旧 `plan-doc:v1` 整理为 v2 规划＋框架说明＋本工作记录；旧任务记录、决策与变更台账迁入本文件，代码/构建/协议地图迁入框架说明。结果：完成｜证据：只读核对见下节；本次未改代码、未构建、未跑测试。
 - 2026-12-16 **T9-1｜需求登记：字母数字混合参数输入**：用户补充新 type 的 `X000` 编码（字母＋三位数字，具体范围未定）或普通参数混合字母数字输入，并说明面板只有九宫格数字键。原“支持字母输入”占位扩为本功能；只读核对发现模型/存储/READ_WRITE 目前只承载 uint16，已记录值编码与交互方案待确认。结果：待澄清｜证据：用户需求描述与代码只读核对；本次未改代码、未构建、未跑测试。
+- 2026-12-20 **splan tidy｜文档路径去本机化**：按用户要求，规划与维护文档不再写本机绝对路径或迁移前的 vault 路径；跨仓库引用改为仓库名和工作区内相对路径，vault 内引用改为相对链接，保证多机 Git 同步可移植。结果：完成｜证据：清理后规划与框架 lint 通过，本次只整理文档，未改代码、未构建、未跑测试。
 
 ## 2026-12-16 归档核对
 
-- 面板仓 `D:\Screen\Panel_RTOS`：`develop` = `origin/develop` = `4be6ecb0341702c51698ff59642f5922fc98d9d0`，工作树干净；submodule 为 GUI `3b95b18`、ZenButton `b6129bb`、my_protocol `8fa3cbf`，三者均为 `v1.0.0`。
-- 控制器仓 `D:\Sort\Sorting_Controller`：本地 `S3/develop` = `4957c041374f4ff9369d989835ebaa73211d2c3d`，工作树干净但落后 `origin/S3/develop` 1 个提交；origin tip = `7aa60c3f0172f6e43fa1dc5f32db71623e270821`（2026-11-27）。控制器侧 my_protocol gitlink 在 tip 仍为 `8fa3cbf`。
+- 面板仓 `Panel_RTOS`：`develop` = `origin/develop` = `4be6ecb0341702c51698ff59642f5922fc98d9d0`，工作树干净；submodule 为 GUI `3b95b18`、ZenButton `b6129bb`、my_protocol `8fa3cbf`，三者均为 `v1.0.0`。
+- 控制器仓 `Sorting_Controller`：本地 `S3/develop` = `4957c041374f4ff9369d989835ebaa73211d2c3d`，工作树干净但落后 `origin/S3/develop` 1 个提交；origin tip = `7aa60c3f0172f6e43fa1dc5f32db71623e270821`（2026-11-27）。控制器侧 my_protocol gitlink 在 tip 仍为 `8fa3cbf`。
 - 旧版 V-4 钉的控制器 `4692719` 在当前控制器所有本地/远端 ref 中均不可达；旧基线“双端 `panel_cmd.h` 逐字节一致”已失效：面板 blob `e1b76c9`，控制器当前 `15b3b34`，差异只有控制器少一行注释“运行开关模块无实现…”。`panel_cmd_test` 的 `same_text()` 只忽略 CR/LF，按代码会输出 `DIFF`（未实跑）。
 - 控制器 `origin/S3/develop` 的 `panel.c` 已删除 `PANEL_CMD_SWITCH_SET` / `PANEL_CMD_SWITCH_GET` 回调注册（`7aa60c3`），头文件仍保留命令号；面板 `switch_page.c`、`app_panel.c` 与模拟器测试仍完整保留运行开关页。双端对“模块运行开关”的现状不一致，待用户决定去留。
 - 面板当前 README 的“当前状态/已知限制”仍写旧的 27 场景、首页调试开关等，与当前代码/测试注册（`ui_core` 42＋`panel_ui` 34，调试开关在调试页）不一致；事实以代码与测试注册表为准。

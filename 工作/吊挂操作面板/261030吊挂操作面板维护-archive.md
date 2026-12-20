@@ -111,14 +111,14 @@
 
 > 总规划 §0 只记仓库路径 / 构建 / 测试；分支与提交随时间变化，快照留在这里备查。
 
-- **工作区**：`D:\Screen\HangerOperatePanel`（根目录不是 git 仓库），含 4 个面板工程副本、`Doc/`（规格书 / 联络单 / 用户指南）、`固件/`（Boot 合并 hex、加密 bin 发布产物）。原记录路径 `D:\Screen\Projects\Operation_Panel` 已不存在。
+- **工作区**：`HangerOperatePanel`（面板工作区相对路径；根目录不是 git 仓库），含 4 个面板工程副本、`Doc/`（规格书 / 联络单 / 用户指南）、`固件/`（Boot 合并 hex、加密 bin 发布产物）。原记录路径 `Projects/Operation_Panel` 已不存在。
 - **面板主仓**：`Operation_Panel` @ `E1/硕达报废/develop` `8bb846e`（2026-11-18「暂时取消报废页面的翻页功能」）；此前 `8087b79`（版本号 E10）、`c963ef3`（T4-8/T4-2）、`34fa22b`（T4-4/T4-5）、`80db7ce`（T4-1）；发布分支 `release/V061` @ `7bd9a43`（领先 `develop` 2 个提交）；R1 分支 `feature/换绑优化` @ `e82dcaa`（origin 仍为 `31f4155`）。
 - **同工作区副本**：`Operation_Panel_Boot` @ `master` `8503025`（dirty：`MDK/HC32F460KETA.uvprojx`）；`A11C052(V050+扫码枪)`（`CPVER` 为 C5x 系列，非 git）；`X048(047+非本位)`（`CPVER` 为 X48，非 git）。
 - **控制器**：`S3_Controller` @ `develop` `aeef0ca`（干净）；定制分支 `人体感应定制/develop` @ `1a82c99`（T3-2 `41c4805`、登录 / 退出灯门控 `17ae6a3`）、`feature/人体存在` @ `83bf75b`、`feature/换绑优化` @ `84d5822`（T1-6）。
 - **构建产物**：面板 2026-11-18 14:31 `Operation_Panel/MDK/output/debug/HC32F460KETA.hex`，`HC32F460KETA_Debug` 0 Error / 13 Warning（均既有 warning，日志 `HC32F460KETA.build_log.htm`）；发布合并件 `固件/Boot+E10.hex`（2026-11-18 14:16）；控制器 `DGController_3` 上次 0 error / 0 warning（2026-11-13，未重跑）。
-- **控制器侧仓库**：`S3_Bootloader`、`S3_Controller_HardwareTest`、`S3_MDK`、`RTT`（均在 `D:\S3\Project\`，未侦察）；上位机模拟器 `D:\S3\pc_sim\udp_sim.py`（Typer + Rich TUI，T1-9 联调已增强 25B 心跳、`Data[24]` 换绑标识、`0x112` 自动回复、`noack`、`--stat/--rebind/--rebind-ack/--hb-log`）。
+- **控制器侧仓库**：`S3_Bootloader`、`S3_Controller_HardwareTest`、`S3_MDK`、`RTT`（均在控制器工作区的 `Project/` 下，未侦察）；上位机模拟器 `pc_sim/udp_sim.py`（控制器工作区相对路径；Typer + Rich TUI，T1-9 联调已增强 25B 心跳、`Data[24]` 换绑标识、`0x112` 自动回复、`noack`、`--stat/--rebind/--rebind-ack/--hb-log`）。
 - **未解析 / 未找到**：面板 `版本说明1.xlsx`、控制器 `UpdateHistory.txt`（加密 / 二进制）；两仓库无 `README.md` / `AGENTS.md` / `docs/`（仅第三方库自带 README）。
-- **vault 规范**：`C:\Users\SiaZh\OneDrive\SIA的obsidian系统\规范.md`。
+- **vault 规范**：`../../规范.md`。
 
 ### 系统拓扑（面板视角）
 
@@ -152,4 +152,3 @@ flowchart LR
 
 - 面板：FatFs `Operation_Panel/midware/fatfs`；HC32F460 DDL `Operation_Panel/src`、`inc`、`common`；构建工具 Keil MDK。
 - 配套控制器：lwIP `S3_Controller/LIB/lwip`；CANopenNode `S3_Controller/LIB/CANopenNode`；GD32F4xx 标准外设库 `S3_Controller/LIB`；构建工具 Keil MDK。
-

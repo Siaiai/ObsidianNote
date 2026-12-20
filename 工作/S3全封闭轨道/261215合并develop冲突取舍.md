@@ -1,7 +1,7 @@
 # T12-6 合并最新 develop 冲突取舍（2026-12-15）
 
 > 关联规划：[[261118全封闭轨道维护]] §1 T12-6；工作记录：[[261118全封闭轨道维护-worklog]]。  
-> 现场：`D:\S3\Project\S3_Controller.worktrees\全封闭develop`，ours=`全封闭轨道/v3/develop@1a3b937`，theirs=`origin/develop@f29a14d`（`MERGE_HEAD`），双历史合并进行中、未提交。  
+> 现场：`Project/S3_Controller.worktrees/全封闭develop`，ours=`全封闭轨道/v3/develop@1a3b937`，theirs=`origin/develop@f29a14d`（`MERGE_HEAD`），双历史合并进行中、未提交。  
 > 口径：本文件只记用户决定，规划 AI 不改代码、不碰 index；决定由执行方之后按授权处理。当前合并现场保留，未解冲突、未 abort、未编译。第 5 处的完整广播需求与 T12-7 口径另见 [[261216全封闭端口广播参数类型]]；第 6 处派生的 RAM 工作模式改造口径另见 [[261216全封闭算法内存参数与水平仓解耦]]。合并后审查发现的额外问题与 hotfix 归属另见 [[261216合并后全封闭hotfix与审查处置]]，不回写本台账的 11 处冲突取舍。
 
 ## 进度
