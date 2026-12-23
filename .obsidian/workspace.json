@@ -103,8 +103,7 @@
               "title": "260804SR3框架整理"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "vertical"
@@ -287,8 +286,9 @@
       "drawio:Launch draw.io editor": false
     }
   },
-  "active": "e11b92d2759d69f1",
+  "active": "49932b8afba6f9b1",
   "lastOpenFiles": [
+    "工作/S3全封闭轨道/261118全封闭轨道维护-框架.md",
     "工作/S3全封闭轨道/261118全封闭轨道维护.md",
     "工作/SR3读卡器/261102SR3读卡器维护.md",
     "工作/SR3读卡器/261102SR3读卡器维护.md.lock",
