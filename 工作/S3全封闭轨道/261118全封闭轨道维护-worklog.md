@@ -693,3 +693,7 @@ Open objectives: 收集 T12-11／T12-12 回报、核对协议对齐、回填进�
 ## 2026-12-24 11:00 T12-14 只读核查停报
 
 `t12-13b-exec` 未编辑工作树（仍仅用户 `APP/main.c` 调试行），回报阻断：HEAD 的 `APP/HorizWareHouse.c` 有 12 处 `exFunction_En == wmHorizWareHouse` 总闸（55/422/542/752/834/875/919/963/1012/1057/1127/1365），FE 枚举为 2 时状态机／输入／输出／初始化都不执行；只在 BusinessLogic/FullyEnclosed 加进出站调用是死代码。仓库外候选仅 +24/−12：HorizWareHouse.c 12 处仅改使能谓词为 `WH_En == 1`；BusinessLogic.c 进站两处（FE+WH 校验电机配置、FE_StartEnterStation 后按 StorageMotorCtr 空闲或忙置 MotionHorizMotor.ActFlag/KeepAct），出站不改。候选 Keil 0E0W＋桩测 9/9、34/34 仅仓库外。已向用户确认是否授权改此文件及是否纳入 Panel/main 保存链；未授权前不应用。
+
+## 2026-12-24 13:35 用户确定新算法标志方向
+
+用户指令：「`StatParam[i].exFunction_En`，全封闭不要用这个标志了，归还给水平仓，全封闭用新的算法标志」。这推翻了执行方在仓库外的旧候选路线（把 12 处门控改成 `WH_En == 1`）：正确边界是保留 `exFunction_En == wmHorizWareHouse` 给水平仓，给全封闭／非均匀推杆另设一个最小的算法标志；所有原本用 `exFunction_En == wmFullyEnclosed` 判全封闭的地方改读新标志，全封闭与水平仓就能同时成立，不再靠 surprise 的共享枚举。已通知 `t12-13b-exec` 按此重做最小实现并做四组合验证；禁止恢复 16 文件 WIP、禁止改状态机本体／CAN／故障／升级等。结果未回，不预称成功。
