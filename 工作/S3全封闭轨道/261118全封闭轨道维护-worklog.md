@@ -689,3 +689,7 @@ Open objectives: 收集 T12-11／T12-12 回报、核对协议对齐、回填进�
 
 - 用户授权：「你再试着改一下，我觉得只有进出站的时候需要适配一下，其他都不需要动」「你先改，还有水平仓逻辑只理标准版」。派 `t12-13b-exec` 在 `D:\S3\Project\S3_Controller.worktrees\T12-8解耦` 重试，基线 `HEAD 5e14f7b`（仅 `APP/main.c` 用户调试行）。只限进站/出站衔接最小适配，复用标准版 WH 逻辑；明确禁止改 HorizWareHouse 核心、传感器、定时器、输出、CAN/停机/升级/main/Panel/RemoteUpdate 等，也不得恢复上一轮备份的 16 文件。结果待回报；不 commit/push/烧板。
 - 规划更新：§1 新增 T12-14（T12-13 保持已否决历史）；此处追加需求笔记。用户要求今后水平仓逻辑只整理标准版口径，不混入上一轮 WIP 的自创门控。
+
+## 2026-12-24 11:00 T12-14 只读核查停报
+
+`t12-13b-exec` 未编辑工作树（仍仅用户 `APP/main.c` 调试行），回报阻断：HEAD 的 `APP/HorizWareHouse.c` 有 12 处 `exFunction_En == wmHorizWareHouse` 总闸（55/422/542/752/834/875/919/963/1012/1057/1127/1365），FE 枚举为 2 时状态机／输入／输出／初始化都不执行；只在 BusinessLogic/FullyEnclosed 加进出站调用是死代码。仓库外候选仅 +24/−12：HorizWareHouse.c 12 处仅改使能谓词为 `WH_En == 1`；BusinessLogic.c 进站两处（FE+WH 校验电机配置、FE_StartEnterStation 后按 StorageMotorCtr 空闲或忙置 MotionHorizMotor.ActFlag/KeepAct），出站不改。候选 Keil 0E0W＋桩测 9/9、34/34 仅仓库外。已向用户确认是否授权改此文件及是否纳入 Panel/main 保存链；未授权前不应用。
