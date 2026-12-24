@@ -701,3 +701,13 @@ Open objectives: 收集 T12-11／T12-12 回报、核对协议对齐、回填进�
 ## 2026-12-24 13:42 最小新算法标志方案确认
 
 执行方只读清单：旧 `exFunction_En==wmFullyEnclosed` 20 处分布在 main.c/main.h/FullyEnclosed.c/.h/FaultDetect.c/RFIDReader.c/Sensor.c/UDP_Comu.c/BusinessLogic.c。规划确认：离开 WORKMODE 枚举，新增独立 ALGORITHM_E 和站内 Algorithm；新闪存每站1字节用 0x2C0/0x2C1（sNUM=2，现 PN L_VER 只占 0x280–0x2AF，无重叠）；20处直接替换；HorizWareHouse/Panel等不改。旧闪存值2迁移为 Algorithm=全封闭、exFunction=标准（WH停用），有效新地址优先；开机解析不回写，切换只写新算法地址。FE+WH进站要求 StorageMotorCtr.PinID!=0、缺失按标准未配置拒绝，不追加 InValve；获准后仅复用标准 WH 已有触发。已告执行方开始实施与四组合/迁移/编译验证。
+
+## 2026-12-24 13:57 T12-14 新算法标志最小实现完成（本机）
+
+`t12-13b-exec` 在 `Project/S3_Controller.worktrees/T12-8解耦`（HEAD `5e14f7b`）完成，10 个 tracked 文件未暂存：APP/main.h、APP/main.c、APP/BusinessLogic.c、APP/FullyEnclosed.c、APP/FullyEnclosed.h、APP/FaultDetect.c、APP/RFIDReader.c、APP/Sensor.c、APP/UDP_Comu.c、BSP/W25QXX/w25qxx.h。归一化文本 diff +87／−57（含用户原 `APP/main.c:482` 调试行上下文，不计入增删）；原文件 UTF-8 无 BOM、CRLF 保持，无整文件转码。未 commit／push／烧板，无未跟踪文件。
+
+实现：`WORKMODE_E` 只留 wmStandard/wmHorizWareHouse，新增 `ALGORITHM_E { algStandard=0, algFullyEnclosed=1 }` 和 `STAT_PARAM_STRU.Algorithm`；`exFunction_En` 归还水平仓使能。`ALGORITHM_ADDR=0x2C0`，每站 1 字节（sNUM=2，PNL_VER 只占 0x280–0x2AF）。加载时 exFunction_En/WH_En 只接受 0/1；Algorithm 读新地址，新地址有效值优先；旧 WAREHOUSE_EN_ADDR=2 且新地址未有效写入时只读迁移为 Algorithm=全封闭、exFunction=标准、WH_En=0，不回写。算法切换只写/读 ALGORITHM_ADDR 并更新 Algorithm，不碰 WAREHOUSE_EN_ADDR/exFunction_En/WH_En。原 20 处判全封闭的读取机械替换为 Algorithm；HorizWareHouse.c/.h、MotionUnit.c、Panel.c、RemoteUpdate.c、LineControl.c 未改，无新运行时门控/CAN/故障/升级改动。
+
+进站：`BusinessLogic.c:105–108` 全封闭＋水平仓仅额外要求 StorageMotorCtr.PinID!=0，缺失按标准未配置路径拒绝，不追加 InValve 要求；`157–186` 全封闭分支 FE_StartEnterStation 获准后，若 exFunction_En==wmHorizWareHouse，则 StorageMotorCtr.CurState!=sIDLE 置 MotionHorizMotor.KeepAct=1，否则置 ActFlag=1；标准两路原样。出站仅 `BusinessLogic.c:585` 算法判据替换，无新增 WH 动作。
+
+验证：Keil 全量构建 `%TEMP%\T12-13d_exec\keil_build.log` 0 Error(s), 0 Warning(s)，Code=250824 RO-data=24736 RW-data=11120 ZI-data=198456；构建副本与工作树 10 文件逐字节一致。仓库外主机桩 `%TEMP%\T12-13d_exec\hosttests` 共 75 checks／0 failures：进站 27（四组合、缺 PinID 拒绝、FE+WH 空闲 ActFlag／忙 KeepAct、FE 无 WH 不触发）、出站 10（四组合与基线一致、无新增 WH 动作）、配置/迁移 38（加载、旧值只读迁移、切换只写新地址、往返持久化）。未烧板实机；WH 完整状态机、MotionUnit 电机执行及既有 WH_En 配置门控未仿真，主机只验证到 BusinessLogic 对 MotionHorizMotor 的交接标志。用户 main.c 调试行会覆盖 UDP 算法字节，正式验收须用无此行版本。
