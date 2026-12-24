@@ -697,3 +697,7 @@ Open objectives: 收集 T12-11／T12-12 回报、核对协议对齐、回填进�
 ## 2026-12-24 13:35 用户确定新算法标志方向
 
 用户指令：「`StatParam[i].exFunction_En`，全封闭不要用这个标志了，归还给水平仓，全封闭用新的算法标志」。这推翻了执行方在仓库外的旧候选路线（把 12 处门控改成 `WH_En == 1`）：正确边界是保留 `exFunction_En == wmHorizWareHouse` 给水平仓，给全封闭／非均匀推杆另设一个最小的算法标志；所有原本用 `exFunction_En == wmFullyEnclosed` 判全封闭的地方改读新标志，全封闭与水平仓就能同时成立，不再靠 surprise 的共享枚举。已通知 `t12-13b-exec` 按此重做最小实现并做四组合验证；禁止恢复 16 文件 WIP、禁止改状态机本体／CAN／故障／升级等。结果未回，不预称成功。
+
+## 2026-12-24 13:42 最小新算法标志方案确认
+
+执行方只读清单：旧 `exFunction_En==wmFullyEnclosed` 20 处分布在 main.c/main.h/FullyEnclosed.c/.h/FaultDetect.c/RFIDReader.c/Sensor.c/UDP_Comu.c/BusinessLogic.c。规划确认：离开 WORKMODE 枚举，新增独立 ALGORITHM_E 和站内 Algorithm；新闪存每站1字节用 0x2C0/0x2C1（sNUM=2，现 PN L_VER 只占 0x280–0x2AF，无重叠）；20处直接替换；HorizWareHouse/Panel等不改。旧闪存值2迁移为 Algorithm=全封闭、exFunction=标准（WH停用），有效新地址优先；开机解析不回写，切换只写新算法地址。FE+WH进站要求 StorageMotorCtr.PinID!=0、缺失按标准未配置拒绝，不追加 InValve；获准后仅复用标准 WH 已有触发。已告执行方开始实施与四组合/迁移/编译验证。
