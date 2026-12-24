@@ -684,3 +684,8 @@ Open objectives: 收集 T12-11／T12-12 回报、核对协议对齐、回填进�
 
 - `t12-13-exec` 回报并已由规划只读核对：分支仍为 `全封闭轨道/feature/T12-8-算法与水平仓解耦`，HEAD `5e14f7b2cd068572a0f4b82eb49eeca71cd1a6af`，`git status --short` 仅 ` M APP/main.c`，无 staged。先用明确路径 `git restore --source=HEAD --worktree` 还原 16 个 tracked 文件，再按原字节恢复用户原有 `APP/main.c` 调试赋值一行（新行号 472）；`git diff` 仅此一行。未改提交历史、未 push、未运行构建／测试。回撤前状态完整备份于仓库外 `C:\Users\SiaZh\AppData\Local\Temp\T12-13_exec_review\rollback_backup_20261223_090050`：16 个原件、`diff_binary_HEAD.patch`（637480 B，SHA256 `e77cf4c208d691665f2ad23d0ed9831afd19e018feca236c741c90056c98784e`）、`manifest.json`、回撤后核验文件。DLP 使 Git 把工作区文件显示为二进制，明文归一化验证仅一行用户调试差异；`OD.c/.h` 等仅有 CRLF/LF 表现差异，内容与 HEAD 相同。
 - 规划已更新 §0、§2 功能行、§1 T12-13 标题／状态为已否决撤回，并追加本需求笔记。T12-13 不提交、不上板、不继续实现；后续由用户按最小进站／出站适配自改，规划只做逻辑说明。
+
+## 2026-12-24 10:31 T12-14 限定范围重试派活
+
+- 用户授权：「你再试着改一下，我觉得只有进出站的时候需要适配一下，其他都不需要动」「你先改，还有水平仓逻辑只理标准版」。派 `t12-13b-exec` 在 `D:\S3\Project\S3_Controller.worktrees\T12-8解耦` 重试，基线 `HEAD 5e14f7b`（仅 `APP/main.c` 用户调试行）。只限进站/出站衔接最小适配，复用标准版 WH 逻辑；明确禁止改 HorizWareHouse 核心、传感器、定时器、输出、CAN/停机/升级/main/Panel/RemoteUpdate 等，也不得恢复上一轮备份的 16 文件。结果待回报；不 commit/push/烧板。
+- 规划更新：§1 新增 T12-14（T12-13 保持已否决历史）；此处追加需求笔记。用户要求今后水平仓逻辑只整理标准版口径，不混入上一轮 WIP 的自创门控。
