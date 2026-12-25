@@ -728,3 +728,9 @@ Open objectives: 收集 T12-11／T12-12 回报、核对协议对齐、回填进�
 - 有效口径：水平仓唯一使能仍是标准版既有的 `WH_En`；“使能才会开”，它是独立功能。全封闭版要能设 `Algorithm=全封闭`，此算法参数是纯 RAM、随上位机初始化参数写入/更新，不需要也不允许为了持久化去写 flash。上一节提出的 `ALGORITHM_ADDR 0x2C0` 与旧值固化迁移立即作废；12-24 版 10 文件实现仍不算交付。
 - 规划自查：全封闭 HEAD `APP/main.c` 的 `Work_Parameter_Init` 末尾约473–505对 `UDP_CMD_R.Data[64-offset]` 做算法切换时 `W25QXX_Write/W25QXX_Read(WAREHOUSE_EN_ADDR + stat)`，把算法值写入持久区；这与纯 RAM 要求冲突。标准 `develop` 无 `exFunction_En/WORKMODE_E`，WH 12 处门控、业务、UDP、Panel 都只读 `WH_En`。
 - 09:55 起已并行启动 4 个只读子 agent 重新调查（不改文件）：`study-std-wh-core`、`study-std-wh-business`、`study-host-init`、`study-fe-branch`。已更新规划顶部/T12-14/功能台账与需求笔记；等结果返回后再做最小返工派工。
+
+## 2026-12-25 10:10 T12-14 标准版逻辑四路只读研究回报
+
+- 只读基线 `develop=f29a14d`、全封闭 HEAD `5e14f7b`（未以现有错误 WIP 为依据）；无源码改动、无构建。核心/业务/初始化/全封闭边界四路已回：标准 `WH_En` 为唯一使能，WH 存储/状态机/传感/时基自循环；唯一业务耦合是标准进站成功且 InValve idle 时按 WH_En 给 MotionHorizMotor 的 ActFlag/KeepAct 补一脚。出站/手拍/提升链不新增 WH 调用；WH_MotionUnitInit 会重映射共享执行对象，FE+WH 须核对硬件归属，不能直接整段套用。
+- 已核 HEAD 不等价：三值 exFunction_En 将 WH 做成互斥算法，main.c 同地址双装载，UDP/Panel/MotionUnit 不同步；算法初始化 `Data[57]` 确实在 `Work_Parameter_Init` 末尾写 W25QXX 并回读覆盖。最小纯 RAM 改法：独立两值 Algorithm 仅在 Work_Parameter_Init 直接赋 RAM（0标准/1全封闭，不落 flash/不新增地址/不迁移），删除旧回读持久化；WH 恢复 WH_En 并回退 UDP ACK 的算法写入，FE 业务 predicate 统一切 Algorithm。
+- 结论与待确认点已写 [[261214全封闭轨道兼容水平仓]] 的 10:10 节；规划顶部/T12-14/功能台账已更新为“研究完成待设计确认”，不发实现，10 文件错误 WIP 仍待撤回。待确认 FE+WH 进站是否复用标准那唯一一脚 WH 电机 kick，或仅让 WH 自循环推进；除此之外不新增 WH 业务调用、不改 CAN/升级/安全停状态机。未 commit/push/烧板。
