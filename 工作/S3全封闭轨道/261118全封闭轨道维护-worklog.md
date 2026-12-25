@@ -734,3 +734,8 @@ Open objectives: 收集 T12-11／T12-12 回报、核对协议对齐、回填进�
 - 只读基线 `develop=f29a14d`、全封闭 HEAD `5e14f7b`（未以现有错误 WIP 为依据）；无源码改动、无构建。核心/业务/初始化/全封闭边界四路已回：标准 `WH_En` 为唯一使能，WH 存储/状态机/传感/时基自循环；唯一业务耦合是标准进站成功且 InValve idle 时按 WH_En 给 MotionHorizMotor 的 ActFlag/KeepAct 补一脚。出站/手拍/提升链不新增 WH 调用；WH_MotionUnitInit 会重映射共享执行对象，FE+WH 须核对硬件归属，不能直接整段套用。
 - 已核 HEAD 不等价：三值 exFunction_En 将 WH 做成互斥算法，main.c 同地址双装载，UDP/Panel/MotionUnit 不同步；算法初始化 `Data[57]` 确实在 `Work_Parameter_Init` 末尾写 W25QXX 并回读覆盖。最小纯 RAM 改法：独立两值 Algorithm 仅在 Work_Parameter_Init 直接赋 RAM（0标准/1全封闭，不落 flash/不新增地址/不迁移），删除旧回读持久化；WH 恢复 WH_En 并回退 UDP ACK 的算法写入，FE 业务 predicate 统一切 Algorithm。
 - 结论与待确认点已写 [[261214全封闭轨道兼容水平仓]] 的 10:10 节；规划顶部/T12-14/功能台账已更新为“研究完成待设计确认”，不发实现，10 文件错误 WIP 仍待撤回。待确认 FE+WH 进站是否复用标准那唯一一脚 WH 电机 kick，或仅让 WH 自循环推进；除此之外不新增 WH 业务调用、不改 CAN/升级/安全停状态机。未 commit/push/烧板。
+
+## 2026-12-25 10:20 用户确认最小返工设计
+
+- 用户回复：「是的是的，进站和出站肯定和标准版本一样的，要考虑水平仓」。确认 FE+WH 与前口径一致按标准+WH 考虑水平仓：保留全封闭进站/出站路由；全封闭进站成功后按 WH_En 补同一脚 MotionHorizMotor ActFlag/KeepAct；WH 核心自循环照常；出站不新造 WH 专属调用。已派 t12-14-exec 先撤回 10 文件错误 WIP 再从干净 HEAD 最小返工；规划已更新，未提交任何代码或 commit/push。
+- 派活更正：上条 `t12-14-exec` 已不可用（send_message 返回 unavailable），已新派 `t12-14b-exec` 并从阻断点接续，任务口径不变；规划/需求笔记当前执行名已更正。未改代码或提交。
