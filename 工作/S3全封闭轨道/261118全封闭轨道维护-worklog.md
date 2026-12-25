@@ -721,3 +721,10 @@ Open objectives: 收集 T12-11／T12-12 回报、核对协议对齐、回填进�
 - 12-24 版 T12-14 沿用 exFunction_En 作为 WH 使能（loader 把同一 flash 字节写入 exFunction_En 与 WH_En；UDP 1145 只写入 exFunction_En）。Panel 运行时只改 WH_En，WH 核心看旧 exFunction_En：开／停会不同步；这不符合标准版唯一 WH_En，也不应提交。上一版“本机完成”记录作废，仅保留测试事实，代码待返工，不 commit／push／烧板。
 
 返工建议（待用户确认）：删除 WORKMODE_E/exFunction_En 及所有引用；HorizWareHouse.c 12 处与 WHParamPack、BusinessLogic 标准/W 条件、UDP 1145、main.c loader 全部统一回 WH_En；Algorithm 新标志仅用于全封闭；旧 WAERHOUSE_EN_ADDR=2 的迁移除在 RAM 设全封闭外，应写入 ALGORITHM_ADDR（新地址）固化，否则 Panel 之后改写 WAREHOUSE_EN_ADDR 会抹掉旧值2，重启丢失全封闭配置。
+
+## 2026-12-25 09:53 用户再纠偏：WH 独立，Algorithm=全封闭 纯 RAM 来自上位机初始化参数，不写 flash
+
+- 用户原话：「我就这个需求，我觉得你应该好好考虑，水平仓就是一个单独功能，使能才会开，你多排的子agent去研究一下标准版的逻辑吧，我只是要全封闭版本也支持Algorithm=全封闭也不需要写入falsh，主要根据上位机发的初始化参数里来，所以存在ram里面的参数」。
+- 有效口径：水平仓唯一使能仍是标准版既有的 `WH_En`；“使能才会开”，它是独立功能。全封闭版要能设 `Algorithm=全封闭`，此算法参数是纯 RAM、随上位机初始化参数写入/更新，不需要也不允许为了持久化去写 flash。上一节提出的 `ALGORITHM_ADDR 0x2C0` 与旧值固化迁移立即作废；12-24 版 10 文件实现仍不算交付。
+- 规划自查：全封闭 HEAD `APP/main.c` 的 `Work_Parameter_Init` 末尾约473–505对 `UDP_CMD_R.Data[64-offset]` 做算法切换时 `W25QXX_Write/W25QXX_Read(WAREHOUSE_EN_ADDR + stat)`，把算法值写入持久区；这与纯 RAM 要求冲突。标准 `develop` 无 `exFunction_En/WORKMODE_E`，WH 12 处门控、业务、UDP、Panel 都只读 `WH_En`。
+- 09:55 起已并行启动 4 个只读子 agent 重新调查（不改文件）：`study-std-wh-core`、`study-std-wh-business`、`study-host-init`、`study-fe-branch`。已更新规划顶部/T12-14/功能台账与需求笔记；等结果返回后再做最小返工派工。
