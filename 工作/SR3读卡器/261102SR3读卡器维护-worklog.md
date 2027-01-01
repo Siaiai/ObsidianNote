@@ -18,6 +18,7 @@
 - 2026-12-21 需求登记（`splan req`）：新增功能「读卡器卡号校验」，§1 建任务 T9（P1、进行中：lead，2026-12-21 已派）；范围：0x02 下放（含出站）与 0x03 连续校验 check，0x00 桌面与 0x01 进站不校验；当前 feature/card-check（9e7e9cb）全模式无条件校验，待 T9 调整｜结果：完成｜证据：用户 2026-12-21 指示；plan_lint 0 error
 - 2027-01-02 **T8** 卡号生成器：0315 版本完成并交付独立发布文件夹｜结果：完成｜证据：用户确认；`..\Reader\cardgen_win\TEST_REPORT.md` 记录 2026-12-15/21 最终构建与回归 PASS（自检、生成回读、UI、独立校验器、满容量 999999），最终 release 为 2026-12-21 产物；发布目录随附的 `CardGenData\` 为用户既有运行数据，不属于初始发布清单；框架说明 0315 章节已更新
 - 2027-01-02 **T9** 读卡器卡号校验按模式区分：完成｜结果：完成｜证据：用户确认；`feature/card-check` HEAD `157eaf5`（2026-12-21，含检查策略测试用例与 `reader_cmd.c` 调整），工作树 `..\Reader\SR3-cardverify` 有当日固件构建输出；未合并 main，未实机复核
+- 2027-01-02 工作区整理：清出 `..\Reader\ReaderUpdater\.vs`（1,188.86 MB，进回收站）、8 个 `__pycache__` 目录与 `..\Reader\DSHworkplace` 四个临时探针；源码、未提交修改、未合并工作树、发布物与构建证据均保留｜结果：完成｜证据：清理前后三处 worktree HEAD、关键文件 SHA-256 与 git status 一致；plan_lint 0 error
 
 ## 关键决策
 
