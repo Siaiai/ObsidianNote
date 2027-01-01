@@ -745,3 +745,29 @@ Open objectives: 收集 T12-11／T12-12 回报、核对协议对齐、回填进�
 - t12-14b-exec 最终回报：先备份并撤回旧 10 文件错误 WIP，从 HEAD `5e14f7b` 做最小返工（10 文件未提交，+156/−178）。`ALGORITHM_E` 两值（标准/全封闭=非均匀推杆）+ 独立 `WH_En`；Algorithm 纯 RAM、上电默认标准，初始化 Len>=58 时 Data[57] 1→全封闭、其余→标准，无 Flash 写/回读；WH 12 处门控恢复 WH_En；标准进站恢复 develop 原语义，FE 进站保留自身路由并按 WH_En 补同一 MotionHorizMotor 触发（仅 InValve idle）；FE 不跑标准出站，无新增 WH 专属调用。全封闭 predicate 均换 Algorithm==algFullyEnclosed，不扩围 CAN/升级/安全停，不碰标准版工作树。
 - 本机证据：Keil 重建 0E/0W Code=252088 RO=24736 RW=11120 ZI=198448；静态审计通过；host 业务 469/0、WH 51/0、入口 77/0；初始化 clean 212/0（仓外测试副本仅中和用户调试行）。原样保留调试行的 raw 测试 212/12 失败：APP/main.c:468 调试行使 Data[57] 每次初始化都强制为 1（且位于 Len>=58 之外），标准档下发被掩盖。源码/固件未删调试行。
 - 限制：未 commit/push/烧板/上板；真实硬件联动、WH 引脚配置/桥接与 Flash 持久化未实测。等待用户决定是否移除调试行、上板验证及是否授权提交；规划/task/需求笔记已记录最终实现与证据，未宣称台架通过。
+
+## 2026-12-29 23:56 新需求：再次将最新标准版 develop 合入全封闭轨道 v3 develop
+
+- 用户原话（`/splan req`）：`看一下最新develop，现在又要把最新标准版develop合入全封闭轨道V3develop`。
+- 只读盘点（未 fetch、未改任何代码）：`origin/develop` 与远端 `refs/heads/develop` 同为 `7a367fc84df8`（2026-12-29 09:13:58），本地 `origin/develop` 已一致；上次合入点 `f29a14d` 之后标准线新增 10 个提交（7 个非合并提交）、11 个 APP 文件 +243／−68。主要新改动含面板版本 24 字节、防晃优化、提升电机暂停去冗余、版本号不重复写 Flash、出站存在检测、故障／电机状态快照。
+- 目标为干净 worktree `D:\S3\Project\S3_Controller.worktrees\全封闭develop`、分支 `全封闭轨道/v3/develop`、HEAD `d2624e7`（2026-12-29 23:55:55，用户在旧 T12-14 基线上新增的 `APP/FullyEnclosed.c`＋`APP/Panel.h` 提交），相对 origin target ahead 26，未推送。根 worktree 本地 `develop` 为 `f29a14d`、落后且 `APP/main.c` 有未暂存用户改动，不可用作本次合入源。T12-14 的未提交返工在另一个 worktree，不应带入或改动。
+- 只读 `git merge-tree --trivial-merge f29a14d origin/develop 全封闭轨道/v3/develop` 预警：两边都改的 10 个 APP 文件；其中可能冲突 4 hunks／3 文件——`APP/LineControl.c` 1、`APP/RFIDReader.c` 1、`APP/UDP_Comu.c` 2。这只是旧算法的只读预判，实际冲突与可选解须由执行 `git merge` 后确认。
+- 规划已登记 **T12-15**（待用户确认派活、未派执行、未改代码）：目标 worktree 以当前 target 为第一父、`origin/develop@7a367fc` 为第二父合入并保留双方历史；遇冲突立即停下问用户，不自行取舍、不 abort/reset/覆盖；不改根 dirty develop、不碰 T12-14 未提交 worktree 或无关分支，不 push／烧板／同步 origin，不扩围旧基线安全逻辑。规划文档更新为 180 行，lint 0 error／0 warning，锁已释放。
+
+## 2026-12-30 00:35 用户决定试合及版本／心跳口径
+
+- 用户确认：「你先合一下试试」；并明确「全封闭是要保持现有心跳 7 字节/校准位置不变，合并后3.3.05.b」。
+- 冲突口径落定：① `APP/LineControl.c` 全封闭电机队列与 develop `MotorStatePack` 两套都保留；② `APP/RFIDReader.c` 保留全封闭 `out_detect_only`／专用分支，非全封闭采 develop 新防晃；③ `APP/UDP_Comu.c` 统一 `ControlVer=V3.3.05.b`；④ 心跳负载按站型隔离——全封闭保持原 7 字节、`Data[6]` 仍为动力出站校准位，非全封闭采用 develop 的 `OutReader.State`＋17B 故障快照＋8B 电机快照、`Len=32`。自动合入的通用语义风险（心跳调度重叠、FD_OutPD、MotorStatePack 映射、暂停排队失败等）本轮尚未授权扩围修改，待试合回报后处理。
+- 00:36 已派执行 AI `t12-15-merge-exec` 在干净目标 worktree `D:\S3\Project\S3_Controller.worktrees\全封闭develop`（核实 target `248d1e0`、`origin/develop@7a367fc`）实际本地合入并解上述冲突、全量 Rebuild `DGController_3`；出现未知冲突即停。未 push／未烧板；根工作树 dirty develop 与 T12-14 worktree 不动。规划与台账已标进行中，waiting result。
+
+## 2026-12-30 00:48 T12-15 本地试合完成
+
+- 执行 `t12-15-merge-exec` 实际完成合并：worktree `D:\S3\Project\S3_Controller.worktrees\全封闭develop`，分支 `全封闭轨道/v3/develop`，本地 merge commit `141b1a7dcf6e65300b70a5247c523622b7e2d41f`；`git rev-list --parents -n 1 HEAD` 第一父 `248d1e0da5b70fb84921ebd00d45cfee6aea077f`、第二父 `7a367fc84df81499c018cbffafd85374445dcbe0`。工作树干净，无 `MERGE_HEAD` 残留或冲突标记；相对第一父 11 文件 +243／−68。未 fetch／push／烧板，未动根 dirty `develop`、T12-14 未提交 worktree 或无关分支。
+- 冲突解决（3 文件 4 处，与预演一致，无新增未知冲突）：① `APP/LineControl.c:1047–1166` 全封闭 `MotorCmdIsDuplicate`／`MotorCmdPush`／`MotorCmdPop`／队列完整保留，尾部合入 develop `MotorStatePack`；`APP/LineControl.h:245` 两侧新增声明均保留。② `APP/RFIDReader.c:549–673` 保留 `out_detect_only` 与 `exFunction_En==wmFullyEnclosed` 的 FE 立即申请／重发专用分支（551–599）；600–650 非 FE 采用 develop 立即申请＋稳定重发，仅缩进适配；670–673 FE 读卡无卡清零守卫保留；`RFID_ReadReader` 读卡器未使能取消故障的 develop 改动随合并保留。③ `APP/UDP_Comu.c:26` 版本统一 `V3.3.05.b`（源码控制字节 `0x03`+字符串，共 10 字节含 NUL）。④ `APP/UDP_Comu.c:1534–1558` `MAIN_COMM_LINK_TEST` 按站型分叉：FE 保原 7B 与 `Data[6]` 校准位 `0x55/0xAA`、`Len=7`；非 FE `Data[6]=OutReader.State`+`FaultStatePack`(17B)+`MotorStatePack`(8B)、`Len=32`。
+- 本机编译证据：`UV4.exe -r MDK\network.uvprojx -t DGController_3 -j0 -o D:\S3\t12_15_logs\keil_rebuild_DGController_3.log`，V5.06 update 7 (build 960)，UV4 ExitCode 0，日志 113 行（103 个 compiling、1 个汇编、linking），`Program Size: Code=253624 RO-data=24788 RW-data=11120 ZI-data=198448`，0 Error(s)/0 Warning(s)，Rebuild 全量耗时 32.1 秒（内部 Build Time 28 秒）；产物 `MDK\Objects\app.axf` 1,839,456B、`app.bin` 281,124B、`app.hex` 790,790B。`git grep` 无冲突标记，工作树干净；仓内无现成 host 测试可跑（仅有第三方库构建文件），本轮未跑 host/真机。
+- 自动合入的语义风险（本轮未授权修改，不是已复现运行故障，上板前需确认）：① [APP/BusinessLogic.c:510–563] develop 将通用出站防晃 `NextDetcTC` 两段 500ms 无信号延时改为中断即 `AS_First=0; NextDetcTC=0`，该 `if` 无 FE 守卫且 `Func_OutStation()` 无条件调用，会进入 FE 出站检测模式，可能改 FE 出站防晃/OutReady/DlyOpenTC（619–629 的立即防晃在非 FE else 内，属预期）。② [APP/FaultDetect.c:394–480] `FD_OutPD()` 仅在 `ReaderEnSta.Bits.Out==1 && OutReaderMode==0` 用 `OutReader.ID` 作 Presence，读取器非 NORMAL 时直接清检测状态返回；而 [APP/FullyEnclosed.c:784,829–870] 在 `ReaderEnSta.Bits.Out==1` 时不论 `OutReaderMode` 都用 `OutReader.ID` 判有无衣架，OutReaderMode==1 的申请场景可能选错信号，存在误报或与 FE 状态不一致风险；`FaultDetect()` 1064–1071 对所有 `sInitOK && StdMode` 调 `FD_OutPD()` 未排除 FE；另 [APP/RFIDReader.c:690–753] 新增读卡器未使能强制 NORMAL/补发取消故障，与 FE OutReader.State 参与心跳交互。③ [APP/UDP_Comu.c:1011–1039,2253–2254] 心跳改为初始化完成后每站独立严格 2s 入队，不再受原链路指令队列/PC 应答门控，连续 `CTRL_LINK_CNT=4` 次无应答置 `Restart_flag=1`/`CtrlParam.RailStop=1`，应答只重置 `CtrlLinkCnt` 不再重置 `CtrlLinkTC`；FE 负载仍 7B 但调度/重启策略全局变化。④ [APP/MotionUnit.c:43,1157–1191] `LiftPauseStop` 取代 `OpenFlag` 做每次暂停只停一次去重，且移除 `sIDLE` 暂停时 `PauseFlag=2` 赋值；`MotionFunc()` 无条件执行且调 `StaAct_LiftArm()` 487，需确认 FE 提升暂停/恢复兼容。⑤ 低优先共享改动：[APP/Panel.c:3227–3250] 换屏 24B 内容相同时跳过 W25QXX Flash 写入；[APP/main.c:329–338] 上电恢复 `Panel[i].Type`；[APP/RFIDReader.c:315–397] 读卡应答新增 `0x10 0xFF 0x05` 帧及 `parse_success_flag`。均随合并进入提交，未改。
+- 规划收口：T12-15 标完成（本地试合/编译范围），§0、台账同步；未写 commit/push 授权，未建新修复任务，等用户定是否处理上述语义风险及上板范围。
+
+## 2026-12-30 01:10 用户要检测，暂缓提交
+
+- 用户明确：「先别提交，我要检测」。当前保留本地 merge commit `141b1a7` 与已生成的固件产物，不 push、不再形成提交、不烧板，等待用户检测反馈；后续是否修改、上板或提交由用户检测结果决定。规划只记录此决定，未改任何代码或产物。
