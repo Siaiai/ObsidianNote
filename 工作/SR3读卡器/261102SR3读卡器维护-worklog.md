@@ -19,6 +19,7 @@
 - 2027-01-02 **T8** 卡号生成器：0315 版本完成并交付独立发布文件夹｜结果：完成｜证据：用户确认；`..\Reader\cardgen_win\TEST_REPORT.md` 记录 2026-12-15/21 最终构建与回归 PASS（自检、生成回读、UI、独立校验器、满容量 999999），最终 release 为 2026-12-21 产物；发布目录随附的 `CardGenData\` 为用户既有运行数据，不属于初始发布清单；框架说明 0315 章节已更新
 - 2027-01-02 **T9** 读卡器卡号校验按模式区分：完成｜结果：完成｜证据：用户确认；`feature/card-check` HEAD `157eaf5`（2026-12-21，含检查策略测试用例与 `reader_cmd.c` 调整），工作树 `..\Reader\SR3-cardverify` 有当日固件构建输出；未合并 main，未实机复核
 - 2027-01-02 工作区整理：清出 `..\Reader\ReaderUpdater\.vs`（1,188.86 MB，进回收站）、8 个 `__pycache__` 目录与 `..\Reader\DSHworkplace` 四个临时探针；源码、未提交修改、未合并工作树、发布物与构建证据均保留｜结果：完成｜证据：清理前后三处 worktree HEAD、关键文件 SHA-256 与 git status 一致；plan_lint 0 error
+- 2027-01-02 上位机指令测试表核实并提交：`ReaderUpdater.cpp` 的 `kCmds[]` 已与 SR3 `s_rx_table` 的 14 条指令一一对应，提交 `4884245`｜结果：完成｜证据：临时副本 MSBuild Release 编译通过；生成 exe 与 `..\Reader\ReaderUpdaterV2.0\ReaderUpdater.exe` 同为 103936B、仅 12 字节元数据差异，含 `10 A0 0B`/`10 A0 0C` 新文案且无 0x06/0x0A 旧项；未 push、未实机验证
 
 ## 关键决策
 
@@ -38,7 +39,7 @@
 
 - **固件**：`..\Reader\SR3`，HC32F002C4PZ（Cortex-M0+），Keil target `SR3`（ARMCLANG V6.24）；IROM `0x1C00`/`0x2A00`，IRAM `0x800`；版本 `RD0313`。
 - **构建**：Keil → `00_Project/Keil/Objects/SR3.axf/.hex/.bin` → `07_Script/copy_output.cmd` → `05_Output`。2026-11-23：0 error / 0 warning，`Code=8684 RO=388 RW=260 ZI=1644`；`SR3.bin` 9336B（37 包），2026-12-02 复制的 `SR3_RD0313_*.bin` 已在 `05_Output`。
-- **上位机**：源码 `..\Reader\ReaderUpdater`（VS + Qt 6），发布 `ReaderUpdaterV2.0`（无源码，exe 2026-08-17，已证为工作区构建）；CRC `^0xFFFF` 已由 `6147f4d` 修复（HEAD `3619bcb` 曾少异或）；`ReaderUpdater.cpp` 指令表 14 条仍未提交。
+- **上位机**：源码 `..\Reader\ReaderUpdater`（VS + Qt 6），发布 `ReaderUpdaterV2.0`（无源码，exe 2026-08-17，已证为工作区构建）；CRC `^0xFFFF` 已由 `6147f4d` 修复（`3619bcb` 曾少异或）；`ReaderUpdater.cpp` 指令表 14 条已提交 `4884245`（`dataLen` 仍未用于输入校验）。
 - **测试**：无自动化单测 / CI；真机串口脚本 `04_Doc/test_protocol.py`、`06_TEST/read_card_interval.py`、`06_TEST/circle_card_check.py`。
 - **串口**：LPUART1 19200-8-N-1（桌面 9600）；帧头 `0x10`，`TYPE + CMD + DATA`，长度由 `s_rx_table` 约定；帧间隔 5ms。
 - **指令**：接收 14 条（`FF 7A/75/9A/95`、`A0 01/02/03/04/05/07/08/09/0B/0C`），应答 TYPE `0xA1`；卡号 `FF 05/06`；Fail `FF 04 "Fail"`。

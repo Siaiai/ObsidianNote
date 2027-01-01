@@ -780,3 +780,9 @@ Open objectives: 收集 T12-11／T12-12 回报、核对协议对齐、回填进�
 - **T12-14 当前事实**：此前记「本机实现验证、10 文件未提交」；本次查当前 7 个控制器工作树及 `git stash list`（3 项）均未发现所述 WIP；`5e14f7b..182f194` 仅 4 文件 +14／−6。未交付、未上板，T12-14 改为待用户确认实现是否另存或已废弃，不擅自撤项，也不再将 12-25 本机通过当作当前保有结果。
 - **分支与工作树实查（2027-01-02 00:52）**：控制器根 `develop@f29a14d`（落后 origin 10，仅 `APP/main.c` 用户未提交改动）；`标准版` 实际是 `feature/develop-识别非加密卡号@13b0709`；`V8` 仍只有用户 `APP/main.c` 调试行；`T12-8解耦` 旧 WIP 10 个 APP 文件已改未提交。`testworktree` `test/T12-11-漏读统计@625ba6d` 与 origin 同点且 clean（12-29 提交已推）；`test` `test/一直进出@5f8c1e7` clean。`全封闭轨道/v3/多进站@a5899a0` 与 origin 分叉 ahead2/behind5，无工作树；`feature/V8`、`v2/develop` 已合入 `v3/develop`，移出活表只留档。面板 `develop@13fcaec`、`C2全封闭轨道/v3/develop@792f6c7`、`T12-12@e3bc9b8`、`t10-2-temp-sync@99b02ea` 的 HEAD／脏文件已写入规划 §3；旧 `C6多进站@669071a`、`C2-全封闭轨道/develop@c95bee4` 无工作树，只留档。面板主线仍是 `develop`。
 - **框架**：正文仍是 2026-12-15／16 的快照，未整篇改写；只在文首加 warning，明确其分支、HEAD、行号、未推送状态不代表 2027-01-02 现状，并指向规划和工作记录。后续需要按当前 `v3/develop@182f194`、面板 `792f6c7` 另做框架刷新，不把正文标注当已刷新。
+
+## 2027-01-02 01:04 工作树清理
+
+- 用户要求整理 worktree：“基本上我们常驻的其实只有两个，一个标准版，一个全封闭版”。盘点为控制器 7 个工作树、面板 4 个工作树；先识别 4 个干净可移除项（控制器 `标准版`、`test`、`testworktree`，面板 `T10-2-output-edit-temp-sync`）和 3 个带未提交改动项（控制器 `V8`、`T12-8解耦`，面板 `T12-12`）。
+- 用户随后要求“有未提交的先不动”。此前已为上述 3 个脏工作树建立临时 stash；收到后立即在原工作树 `stash apply` 并核对差异，再删除这 3 条临时 stash。控制器原有 3 条 stash 未动，面板无 stash。恢复后 `V8` 的 `APP/main.c`、`T12-8解耦` 的 10 文件 +156／−178、面板 `T12-12` 的 `midware/MenuUI.h` 均回到工作树。面板 `T12-12` 的两条 RTE 头原显示为改动，但 stash 对象与 HEAD 的 blob 相同，恢复后 `git status` 仅剩 `MenuUI.h`，无内容差异可保留。
+- 最终执行 `git worktree remove`（不带 force）移除控制器 `标准版`（分支 `feature/develop-识别非加密卡号@13b0709`）、`test`（`全封闭轨道/test/一直进出@5f8c1e7`）、`testworktree`（`全封闭轨道/test/T12-11-漏读统计@625ba6d`）及面板 `T10-2-output-edit-temp-sync`（`t10-2-temp-sync@99b02ea`），并运行两仓 `git worktree prune -v`；分支只保留不删。剩余控制器 4 个工作树（根 `develop`、`全封闭develop`、`V8`、`T12-8解耦`），面板 3 个（根 `develop`、`全封闭`、`T12-12`）。规划 §0/§3 已同步，未提交或推送。
